@@ -1,0 +1,82 @@
+import { useSearchParams } from "react-router-dom"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { ArticleGrid } from "@/components/ArticleGrid"
+import { SiteSidebar } from "@/components/SiteSidebar"
+import { SimplePagination } from "@/components/SimplePagination"
+import { useArticles } from "@/lib/queries"
+import { useCategories } from "@/lib/queries"
+import type { ArticleSort } from "@/lib/types"
+
+const sortOptions: { value: ArticleSort; label: string }[] = [
+  { value: "Latest", label: "Latest" },
+  { value: "Updated", label: "Recently updated" },
+  { value: "MostCommented", label: "Most commented" },
+  { value: "MostViewed", label: "Most viewed" },
+]
+
+export function HomePage() {
+  const [params, setParams] = useSearchParams()
+  const category = params.get("category") ?? undefined
+  const sort = (params.get("sort") as ArticleSort) ?? "Latest"
+  const page = Number(params.get("page") ?? "1")
+
+  const { data: categories } = useCategories()
+  const activeCategory = categories?.find((c) => c.slug === category)
+
+  const { data, isLoading } = useArticles({
+    page,
+    pageSize: 8,
+    categorySlug: category,
+    sort,
+  })
+
+  const update = (next: Record<string, string | undefined>) => {
+    const merged = new URLSearchParams(params)
+    for (const [key, value] of Object.entries(next)) {
+      if (value) merged.set(key, value)
+      else merged.delete(key)
+    }
+    setParams(merged)
+  }
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-8">
+      <section className="mb-8 rounded-2xl bg-gradient-to-br from-primary/10 via-primary/5 to-transparent p-8">
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+          {activeCategory ? activeCategory.name : "Sport Insight"}
+        </h1>
+        <p className="mt-2 max-w-2xl text-muted-foreground">
+          {activeCategory?.description ??
+            "Evidence-based articles on training science, nutrition, wearable tech, and athlete performance."}
+        </p>
+      </section>
+
+      <div className="grid gap-8 lg:grid-cols-[1fr_280px]">
+        <div>
+          <Tabs value={sort} onValueChange={(v) => update({ sort: v, page: undefined })}>
+            <TabsList>
+              {sortOptions.map((o) => (
+                <TabsTrigger key={o.value} value={o.value}>
+                  {o.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
+
+          <div className="mt-6">
+            <ArticleGrid articles={data?.items} isLoading={isLoading} />
+            {data && (
+              <SimplePagination
+                page={data.page}
+                totalPages={data.totalPages}
+                onPageChange={(p) => update({ page: String(p) })}
+              />
+            )}
+          </div>
+        </div>
+
+        <SiteSidebar activeCategory={category} />
+      </div>
+    </div>
+  )
+}
