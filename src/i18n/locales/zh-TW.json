@@ -1,5 +1,5 @@
 {
-  "brand": "Sport Insight",
+  "brand": "運動科技觀點",
   "nav": {
     "home": "首頁",
     "articles": "文章",
@@ -18,13 +18,13 @@
     "searchFor": "搜尋「{{query}}」"
   },
   "footer": {
-    "tagline": "運動科學、訓練、穿戴科技與選手表現的實證內容。",
+    "tagline": "從 AI、數據分析、穿戴裝置到訓練科技，分享運動表現背後的科技觀點。",
     "explore": "探索",
     "resources": "資源",
     "subscribe": "訂閱",
     "register": "註冊",
     "rss": "RSS",
-    "builtWith": "© {{year}} Sport Insight. 以 .NET 與 React 打造。"
+    "builtWith": "© {{year}} Sport Insight. 由 LJY 建置。"
   },
   "language": {
     "label": "語言"
