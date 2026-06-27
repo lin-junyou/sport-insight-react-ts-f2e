@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { api, apiErrorMessage } from "@/lib/api"
+import { useSiteSettings } from "@/lib/queries"
 import { useAuth } from "@/store/auth"
 import logo from "@/assets/sport-insight-logo.png"
 import type { AuthResponse } from "@/lib/types"
@@ -25,6 +26,8 @@ export function RegisterPage() {
   const { t } = useTranslation()
   const setAuth = useAuth((s) => s.setAuth)
   const [loading, setLoading] = useState(false)
+  const { data: settings } = useSiteSettings()
+  const registrationClosed = settings ? !settings.registrationOpen : false
 
   const schema = useMemo(
     () =>
@@ -65,36 +68,46 @@ export function RegisterPage() {
           <CardDescription>{t("auth.joinCommunity")}</CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="displayName">{t("auth.displayName")}</Label>
-              <Input id="displayName" {...register("displayName")} />
-              {errors.displayName && (
-                <p className="text-sm text-destructive">{errors.displayName.message}</p>
-              )}
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="email">{t("auth.email")}</Label>
-              <Input id="email" type="email" {...register("email")} />
-              {errors.email && <p className="text-sm text-destructive">{errors.email.message}</p>}
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="password">{t("auth.password")}</Label>
-              <Input id="password" type="password" {...register("password")} />
-              {errors.password && (
-                <p className="text-sm text-destructive">{errors.password.message}</p>
-              )}
-            </div>
-            <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? t("auth.creating") : t("auth.createAccount")}
-            </Button>
-          </form>
-          <p className="mt-4 text-center text-sm text-muted-foreground">
-            {t("auth.alreadyHaveAccount")}{" "}
-            <Link to="/login" className="text-primary hover:underline">
-              {t("nav.signIn")}
-            </Link>
-          </p>
+          {registrationClosed ? (
+            <p className="py-4 text-center text-sm text-muted-foreground">
+              {t("auth.registrationClosed")}
+            </p>
+          ) : (
+            <>
+              <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="displayName">{t("auth.displayName")}</Label>
+                  <Input id="displayName" {...register("displayName")} />
+                  {errors.displayName && (
+                    <p className="text-sm text-destructive">{errors.displayName.message}</p>
+                  )}
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="email">{t("auth.email")}</Label>
+                  <Input id="email" type="email" {...register("email")} />
+                  {errors.email && (
+                    <p className="text-sm text-destructive">{errors.email.message}</p>
+                  )}
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="password">{t("auth.password")}</Label>
+                  <Input id="password" type="password" {...register("password")} />
+                  {errors.password && (
+                    <p className="text-sm text-destructive">{errors.password.message}</p>
+                  )}
+                </div>
+                <Button type="submit" className="w-full" disabled={loading}>
+                  {loading ? t("auth.creating") : t("auth.createAccount")}
+                </Button>
+              </form>
+              <p className="mt-4 text-center text-sm text-muted-foreground">
+                {t("auth.alreadyHaveAccount")}{" "}
+                <Link to="/login" className="text-primary hover:underline">
+                  {t("nav.signIn")}
+                </Link>
+              </p>
+            </>
+          )}
         </CardContent>
       </Card>
     </div>

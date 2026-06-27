@@ -13,6 +13,7 @@ import type {
   LikeResult,
   MediaFile,
   PagedResult,
+  SiteSettings,
   TagListItem,
 } from "@/lib/types"
 
@@ -35,6 +36,23 @@ export interface ArticleInput {
   tags: string[]
   status: ArticleStatus
   language: string
+}
+
+// ---------- Site settings ----------
+export function useSiteSettings() {
+  return useQuery({
+    queryKey: ["settings"],
+    queryFn: async () => (await api.get<SiteSettings>("/settings")).data,
+  })
+}
+
+export function useUpdateSiteSettings() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (input: { registrationOpen: boolean }) =>
+      (await api.put<SiteSettings>("/admin/settings", input)).data,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["settings"] }),
+  })
 }
 
 // ---------- Public ----------

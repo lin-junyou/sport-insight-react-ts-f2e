@@ -110,7 +110,8 @@
     "invalidEmail": "Enter a valid email",
     "passwordRequired": "Password is required",
     "displayNameRequired": "Display name is required",
-    "passwordMin": "Password must be at least 6 characters"
+    "passwordMin": "Password must be at least 6 characters",
+    "registrationClosed": "Registration is currently closed."
   },
   "admin": {
     "nav": {
@@ -226,6 +227,12 @@
       "deleteConfirm": "Delete tag \"{{name}}\"?",
       "created": "Tag created",
       "deleted": "Tag deleted"
+    },
+    "settings": {
+      "title": "Settings",
+      "registrationOpen": "Open registration",
+      "registrationHint": "Allow new visitors to register an account.",
+      "saved": "Settings saved"
     }
   }
 }

@@ -156,3 +156,7 @@ export interface LikeResult {
 }
 
 export type ArticleSort = "Latest" | "Updated" | "MostCommented" | "MostViewed"
+
+export interface SiteSettings {
+  registrationOpen: boolean
+}
