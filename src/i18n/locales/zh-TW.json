@@ -50,7 +50,11 @@
     "loading": "載入留言中...",
     "empty": "成為第一個留言的人。",
     "success": "留言已發表",
-    "error": "無法發表留言"
+    "error": "無法發表留言",
+    "namePlaceholder": "你的名字",
+    "verifyRequired": "請先完成人機驗證",
+    "pendingSuccess": "留言已送出,審核通過後會顯示。",
+    "pendingNote": "訪客留言會經審核後才公開顯示。"
   },
   "home": {
     "heroTitle": "Sport Insight",

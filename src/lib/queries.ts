@@ -101,6 +101,21 @@ export function useAddComment(articleId: string) {
   })
 }
 
+// Anonymous comment — requires a guest name + a Cloudflare Turnstile token.
+// Created as Pending (awaits moderation), so it won't appear until approved.
+export function useAddGuestComment(articleId: string) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (input: {
+      content: string
+      guestName: string
+      turnstileToken: string
+      parentCommentId?: string | null
+    }) => (await api.post<Comment>(`/articles/${articleId}/comments/guest`, input)).data,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["comments", articleId] }),
+  })
+}
+
 export function useToggleLike(articleId: string, slug: string) {
   const qc = useQueryClient()
   return useMutation({

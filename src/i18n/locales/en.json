@@ -50,7 +50,11 @@
     "loading": "Loading comments...",
     "empty": "Be the first to comment.",
     "success": "Comment posted",
-    "error": "Could not post comment"
+    "error": "Could not post comment",
+    "namePlaceholder": "Your name",
+    "verifyRequired": "Please complete the verification first",
+    "pendingSuccess": "Comment submitted — it will appear after review.",
+    "pendingNote": "Guest comments are reviewed before they appear."
   },
   "home": {
     "heroTitle": "Sport Insight",
