@@ -30,13 +30,14 @@ describe("Navbar", () => {
     expect(screen.getByText("Articles")).toBeInTheDocument()
   })
 
-  it("shows a search trigger and a sign-in button when logged out", () => {
+  it("shows a search trigger and no auth UI on the public navbar", () => {
     renderNavbar()
     expect(screen.getByRole("button", { name: /search/i })).toBeInTheDocument()
-    expect(screen.getByRole("button", { name: /sign in/i })).toBeInTheDocument()
+    expect(screen.queryByRole("button", { name: /sign in/i })).not.toBeInTheDocument()
+    expect(screen.queryByText("Sign in")).not.toBeInTheDocument()
   })
 
-  it("hamburger button opens sheet with nav links", async () => {
+  it("hamburger button opens sheet with nav links only", async () => {
     const user = userEvent.setup()
     renderNavbar()
 
@@ -48,17 +49,6 @@ describe("Navbar", () => {
     const dialog = await screen.findByRole("dialog")
     expect(within(dialog).getByText("Home")).toBeInTheDocument()
     expect(within(dialog).getByText("Articles")).toBeInTheDocument()
-  })
-
-  it("includes a sign-in link inside the mobile menu when logged out", async () => {
-    const user = userEvent.setup()
-    renderNavbar()
-
-    await user.click(screen.getByRole("button", { name: /open menu/i }))
-
-    const dialog = await screen.findByRole("dialog")
-    const signIn = within(dialog).getByRole("link", { name: /sign in/i })
-    expect(signIn).toBeInTheDocument()
-    expect(signIn).toHaveAttribute("href", "/login")
+    expect(within(dialog).queryByRole("link", { name: /sign in/i })).not.toBeInTheDocument()
   })
 })

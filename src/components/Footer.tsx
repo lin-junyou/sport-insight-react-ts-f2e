@@ -11,13 +11,6 @@ const columns = [
       { labelKey: "command.allArticles", to: "/search" },
     ],
   },
-  {
-    heading: "footer.resources",
-    links: [
-      { labelKey: "nav.signIn", to: "/login" },
-      { labelKey: "footer.register", to: "/register" },
-    ],
-  },
 ]
 
 export function Footer() {

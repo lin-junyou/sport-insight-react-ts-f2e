@@ -12,7 +12,6 @@ describe("Footer", () => {
     )
     expect(screen.getByRole("img", { name: "Sport Insight" })).toBeInTheDocument()
     expect(screen.getByText("Explore")).toBeInTheDocument()
-    expect(screen.getByText("Resources")).toBeInTheDocument()
   })
 
   it("links to home and search", () => {

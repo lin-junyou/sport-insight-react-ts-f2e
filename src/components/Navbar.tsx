@@ -1,21 +1,12 @@
 import { useState } from "react"
-import { Link, NavLink, useNavigate } from "react-router-dom"
+import { Link, NavLink } from "react-router-dom"
 import { useTranslation } from "react-i18next"
-import { LayoutDashboard, LogOut, Menu, Search, User } from "lucide-react"
+import { Menu, Search } from "lucide-react"
 import logo from "@/assets/sport-insight-logo.png"
 import { Button } from "@/components/ui/button"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { ThemeToggle } from "@/components/ThemeToggle"
 import { LanguageSwitcher } from "@/components/LanguageSwitcher"
 import { useCommandPalette } from "@/components/CommandPalette"
-import { useAuth } from "@/store/auth"
 import {
   Sheet,
   SheetContent,
@@ -31,15 +22,9 @@ const navLinks = [
 ]
 
 export function Navbar() {
-  const navigate = useNavigate()
   const { t } = useTranslation()
   const { open } = useCommandPalette()
-  const user = useAuth((s) => s.user)
-  const accessToken = useAuth((s) => s.accessToken)
-  const clear = useAuth((s) => s.clear)
   const [mobileOpen, setMobileOpen] = useState(false)
-
-  const isStaff = (user?.roles ?? []).some((r) => r === "Admin" || r === "Editor")
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -76,47 +61,6 @@ export function Navbar() {
                 </SheetClose>
               ))}
             </nav>
-
-            <div className="mt-auto border-t p-4">
-              {accessToken && user ? (
-                <div className="space-y-1">
-                  <div className="px-3 py-1.5">
-                    <p className="text-sm font-medium">{user.displayName}</p>
-                    <p className="truncate text-xs text-muted-foreground">{user.email}</p>
-                  </div>
-                  {isStaff && (
-                    <SheetClose asChild>
-                      <NavLink
-                        to="/admin"
-                        className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-                      >
-                        <LayoutDashboard className="size-4" /> {t("nav.dashboard")}
-                      </NavLink>
-                    </SheetClose>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMobileOpen(false)
-                      clear()
-                      navigate("/")
-                    }}
-                    className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-                  >
-                    <LogOut className="size-4" /> {t("nav.signOut")}
-                  </button>
-                </div>
-              ) : (
-                <SheetClose asChild>
-                  <NavLink
-                    to="/login"
-                    className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-                  >
-                    <User className="size-4" /> {t("nav.signIn")}
-                  </NavLink>
-                </SheetClose>
-              )}
-            </div>
           </SheetContent>
         </Sheet>
 
@@ -157,44 +101,6 @@ export function Navbar() {
 
         <LanguageSwitcher />
         <ThemeToggle />
-
-        <div className="hidden items-center gap-2 sm:flex">
-          {accessToken && user ? (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="rounded-full">
-                  <Avatar className="size-8">
-                    <AvatarFallback>{user.displayName.charAt(0).toUpperCase()}</AvatarFallback>
-                  </Avatar>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-48">
-                <div className="px-2 py-1.5 text-sm">
-                  <p className="font-medium">{user.displayName}</p>
-                  <p className="truncate text-xs text-muted-foreground">{user.email}</p>
-                </div>
-                <DropdownMenuSeparator />
-                {isStaff && (
-                  <DropdownMenuItem onClick={() => navigate("/admin")}>
-                    <LayoutDashboard className="mr-2 size-4" /> {t("nav.dashboard")}
-                  </DropdownMenuItem>
-                )}
-                <DropdownMenuItem
-                  onClick={() => {
-                    clear()
-                    navigate("/")
-                  }}
-                >
-                  <LogOut className="mr-2 size-4" /> {t("nav.signOut")}
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          ) : (
-            <Button onClick={() => navigate("/login")} size="sm">
-              <User className="mr-1 size-4" /> {t("nav.signIn")}
-            </Button>
-          )}
-        </div>
       </div>
     </header>
   )
