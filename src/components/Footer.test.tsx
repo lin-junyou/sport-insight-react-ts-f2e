@@ -10,7 +10,7 @@ describe("Footer", () => {
         <Footer />
       </MemoryRouter>
     )
-    expect(screen.getByText("Sport Insight")).toBeInTheDocument()
+    expect(screen.getByRole("img", { name: "Sport Insight" })).toBeInTheDocument()
     expect(screen.getByText("Explore")).toBeInTheDocument()
     expect(screen.getByText("Resources")).toBeInTheDocument()
   })

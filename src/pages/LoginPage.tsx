@@ -60,11 +60,7 @@ export function LoginPage() {
     <div className="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center px-4">
       <Card>
         <CardHeader className="text-center">
-          <img
-            src={logo}
-            alt={t("brand")}
-            className="mx-auto mb-2 size-16 rounded-lg object-contain"
-          />
+          <img src={logo} alt={t("brand")} className="mx-auto mb-2 size-16 object-contain" />
           <CardTitle className="text-2xl">{t("nav.signIn")}</CardTitle>
           <CardDescription>{t("auth.welcomeBack")}</CardDescription>
         </CardHeader>

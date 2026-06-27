@@ -121,7 +121,7 @@ export function Navbar() {
         </Sheet>
 
         <Link to="/" className="flex items-center gap-2 font-semibold">
-          <img src={logo} alt={t("brand")} className="size-12 rounded-lg object-contain" />
+          <img src={logo} alt={t("brand")} className="size-12 object-contain" />
           <span>{t("brand")}</span>
         </Link>
 

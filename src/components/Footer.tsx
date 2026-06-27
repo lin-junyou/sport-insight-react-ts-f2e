@@ -25,11 +25,10 @@ export function Footer() {
 
   return (
     <footer className="mt-16 border-t bg-muted/30">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="space-y-3">
-          <Link to="/" className="flex items-center gap-2 font-semibold">
-            <img src={logo} alt={t("brand")} className="size-10 rounded-lg object-contain" />
-            {t("brand")}
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+        <div className="flex items-center gap-4 sm:col-span-2 lg:col-span-1">
+          <Link to="/" className="inline-flex shrink-0">
+            <img src={logo} alt={t("brand")} className="size-40 object-contain" />
           </Link>
           <p className="text-sm text-muted-foreground">{t("footer.tagline")}</p>
         </div>
