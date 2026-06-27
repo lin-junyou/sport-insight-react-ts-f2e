@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/select"
 import { Card, CardContent } from "@/components/ui/card"
 import { MarkdownEditor } from "@/components/admin/MarkdownEditor"
+import { supportedLanguages } from "@/i18n"
 import { apiErrorMessage } from "@/lib/api"
 import {
   useAdminArticle,
@@ -30,7 +31,10 @@ export function ArticleEditorPage() {
   const isEdit = !!id
   const navigate = useNavigate()
 
-  const { data: categories } = useCategories()
+  const [language, setLanguage] = useState("en")
+  // Category options are scoped to the article's language (you can't tag an English
+  // article with a Chinese category).
+  const { data: categories } = useCategories(language)
   const { data: article, isLoading } = useAdminArticle(id)
   const createArticle = useCreateArticle()
   const updateArticle = useUpdateArticle(id ?? "")
@@ -50,6 +54,7 @@ export function ArticleEditorPage() {
       setTitle(article.title)
       setSummary(article.summary)
       setCoverImageUrl(article.coverImageUrl ?? "")
+      setLanguage(article.language)
       setCategoryId(article.categoryId)
       setTagsInput(article.tags.map((t) => t.name).join(", "))
       setStatusValue(article.status)
@@ -59,10 +64,10 @@ export function ArticleEditorPage() {
   }, [isEdit, article, ready])
 
   useEffect(() => {
-    if (!categoryId && categories?.length && !isEdit) {
+    if (!categoryId && categories?.length) {
       setCategoryId(categories[0].id)
     }
-  }, [categories, categoryId, isEdit])
+  }, [categories, categoryId])
 
   const onUploadCover = async (file: File) => {
     try {
@@ -90,6 +95,7 @@ export function ArticleEditorPage() {
         .map((t) => t.trim())
         .filter(Boolean),
       status: (publish ? "Published" : statusValue) as ArticleStatus,
+      language,
     }
 
     try {
@@ -145,6 +151,28 @@ export function ArticleEditorPage() {
               onChange={(e) => setSummary(e.target.value)}
               rows={2}
             />
+          </div>
+
+          <div className="space-y-2">
+            <Label>Language</Label>
+            <Select
+              value={language}
+              onValueChange={(v) => {
+                setLanguage(v)
+                setCategoryId("")
+              }}
+            >
+              <SelectTrigger className="sm:max-w-xs">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {Object.entries(supportedLanguages).map(([code, label]) => (
+                  <SelectItem key={code} value={code}>
+                    {label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2">

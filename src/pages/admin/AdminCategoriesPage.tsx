@@ -20,6 +20,14 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import { supportedLanguages } from "@/i18n"
 import { apiErrorMessage } from "@/lib/api"
 import {
   useCategories,
@@ -39,11 +47,13 @@ export function AdminCategoriesPage() {
   const [editing, setEditing] = useState<Category | null>(null)
   const [name, setName] = useState("")
   const [description, setDescription] = useState("")
+  const [language, setLanguage] = useState("en")
 
   const openNew = () => {
     setEditing(null)
     setName("")
     setDescription("")
+    setLanguage("en")
     setOpen(true)
   }
 
@@ -51,6 +61,7 @@ export function AdminCategoriesPage() {
     setEditing(c)
     setName(c.name)
     setDescription(c.description ?? "")
+    setLanguage(c.language)
     setOpen(true)
   }
 
@@ -58,10 +69,10 @@ export function AdminCategoriesPage() {
     if (!name.trim()) return toast.error("Name is required")
     try {
       if (editing) {
-        await updateCategory.mutateAsync({ id: editing.id, name, description })
+        await updateCategory.mutateAsync({ id: editing.id, name, description, language })
         toast.success("Category updated")
       } else {
-        await createCategory.mutateAsync({ name, description })
+        await createCategory.mutateAsync({ name, description, language })
         toast.success("Category created")
       }
       setOpen(false)
@@ -95,6 +106,7 @@ export function AdminCategoriesPage() {
             <TableRow>
               <TableHead>Name</TableHead>
               <TableHead>Slug</TableHead>
+              <TableHead>Language</TableHead>
               <TableHead className="text-right">Articles</TableHead>
               <TableHead className="w-24" />
             </TableRow>
@@ -102,7 +114,7 @@ export function AdminCategoriesPage() {
           <TableBody>
             {isLoading ? (
               <TableRow>
-                <TableCell colSpan={4} className="py-10 text-center text-muted-foreground">
+                <TableCell colSpan={5} className="py-10 text-center text-muted-foreground">
                   Loading...
                 </TableCell>
               </TableRow>
@@ -111,6 +123,7 @@ export function AdminCategoriesPage() {
                 <TableRow key={c.id}>
                   <TableCell className="font-medium">{c.name}</TableCell>
                   <TableCell className="text-muted-foreground">{c.slug}</TableCell>
+                  <TableCell className="text-muted-foreground">{c.language}</TableCell>
                   <TableCell className="text-right">{c.articleCount}</TableCell>
                   <TableCell>
                     <div className="flex justify-end gap-1">
@@ -147,6 +160,21 @@ export function AdminCategoriesPage() {
                 onChange={(e) => setDescription(e.target.value)}
                 rows={2}
               />
+            </div>
+            <div className="space-y-2">
+              <Label>Language</Label>
+              <Select value={language} onValueChange={setLanguage}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {Object.entries(supportedLanguages).map(([code, label]) => (
+                    <SelectItem key={code} value={code}>
+                      {label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
           </div>
           <DialogFooter>

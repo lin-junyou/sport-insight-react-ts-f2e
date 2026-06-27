@@ -1,11 +1,13 @@
 import { Link } from "react-router-dom"
+import { useTranslation } from "react-i18next"
 import { Hash } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { useCategories, usePopularTags } from "@/lib/queries"
 
 export function SiteSidebar({ activeCategory }: { activeCategory?: string }) {
-  const { data: categories } = useCategories()
+  const { i18n } = useTranslation()
+  const { data: categories } = useCategories(i18n.language)
   const { data: tags } = usePopularTags(20)
 
   return (

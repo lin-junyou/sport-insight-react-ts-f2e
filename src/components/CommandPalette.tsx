@@ -34,10 +34,10 @@ export function CommandPaletteProvider({ children }: { children: ReactNode }) {
   const [hasOpened, setHasOpened] = useState(false)
   const [query, setQuery] = useState("")
   const navigate = useNavigate()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   // Only fetch categories once the palette has been opened (it's the sole
   // consumer on pages without a sidebar); the shared query key keeps it cached.
-  const { data: categories } = useCategories(hasOpened)
+  const { data: categories } = useCategories(i18n.language, hasOpened)
 
   useEffect(() => {
     if (open) setHasOpened(true)

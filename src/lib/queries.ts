@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { useTranslation } from "react-i18next"
 import { api } from "@/lib/api"
 import type {
   AdminComment,
@@ -33,14 +34,20 @@ export interface ArticleInput {
   categoryId: string
   tags: string[]
   status: ArticleStatus
+  language: string
 }
 
 // ---------- Public ----------
+// Public reads are scoped to the current UI language; switching language refetches.
 export function useArticles(params: ArticleQueryParams) {
+  const { i18n } = useTranslation()
+  const lang = i18n.language
   return useQuery({
-    queryKey: ["articles", params],
+    queryKey: ["articles", { ...params, lang }],
     queryFn: async () => {
-      const res = await api.get<PagedResult<ArticleListItem>>("/articles", { params })
+      const res = await api.get<PagedResult<ArticleListItem>>("/articles", {
+        params: { ...params, lang },
+      })
       return res.data
     },
   })
@@ -57,18 +64,23 @@ export function useArticle(slug: string) {
   })
 }
 
-export function useCategories(enabled = true) {
+// Pass a language to scope categories (public/editor); omit for all (admin management).
+export function useCategories(lang?: string, enabled = true) {
   return useQuery({
-    queryKey: ["categories"],
-    queryFn: async () => (await api.get<Category[]>("/categories")).data,
+    queryKey: ["categories", lang ?? "all"],
+    queryFn: async () =>
+      (await api.get<Category[]>("/categories", { params: lang ? { lang } : undefined })).data,
     enabled,
   })
 }
 
 export function usePopularTags(take = 16) {
+  const { i18n } = useTranslation()
+  const lang = i18n.language
   return useQuery({
-    queryKey: ["tags", "popular", take],
-    queryFn: async () => (await api.get<TagListItem[]>("/tags/popular", { params: { take } })).data,
+    queryKey: ["tags", "popular", take, lang],
+    queryFn: async () =>
+      (await api.get<TagListItem[]>("/tags/popular", { params: { take, lang } })).data,
   })
 }
 
@@ -147,7 +159,7 @@ export function useDeleteArticle() {
 export function useCreateCategory() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: async (input: { name: string; description?: string }) =>
+    mutationFn: async (input: { name: string; description?: string; language: string }) =>
       (await api.post<Category>("/admin/categories", input)).data,
     onSuccess: () => qc.invalidateQueries({ queryKey: ["categories"] }),
   })
@@ -156,8 +168,15 @@ export function useCreateCategory() {
 export function useUpdateCategory() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: async ({ id, ...input }: { id: string; name: string; description?: string }) =>
-      (await api.put<Category>(`/admin/categories/${id}`, input)).data,
+    mutationFn: async ({
+      id,
+      ...input
+    }: {
+      id: string
+      name: string
+      description?: string
+      language: string
+    }) => (await api.put<Category>(`/admin/categories/${id}`, input)).data,
     onSuccess: () => qc.invalidateQueries({ queryKey: ["categories"] }),
   })
 }
@@ -181,7 +200,7 @@ export function useAllTags() {
 export function useCreateTag() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: async (input: { name: string }) =>
+    mutationFn: async (input: { name: string; language: string }) =>
       (await api.post<TagListItem>("/admin/tags", input)).data,
     onSuccess: () => qc.invalidateQueries({ queryKey: ["tags"] }),
   })

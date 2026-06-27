@@ -24,6 +24,7 @@ export interface Tag {
 }
 
 export interface TagListItem extends Tag {
+  language: string
   articleCount: number
 }
 
@@ -32,6 +33,7 @@ export interface Category {
   name: string
   slug: string
   description?: string | null
+  language: string
   articleCount: number
 }
 
@@ -42,6 +44,7 @@ export interface ArticleListItem {
   summary: string
   coverImageUrl?: string | null
   status: ArticleStatus
+  language: string
   categoryName: string
   categorySlug: string
   authorName: string
@@ -62,6 +65,7 @@ export interface ArticleDetail {
   contentMarkdown: string
   coverImageUrl?: string | null
   status: ArticleStatus
+  language: string
   categoryId: string
   categoryName: string
   categorySlug: string

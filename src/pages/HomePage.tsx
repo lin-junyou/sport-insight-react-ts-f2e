@@ -1,4 +1,5 @@
 import { useSearchParams } from "react-router-dom"
+import { useTranslation } from "react-i18next"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ArticleGrid } from "@/components/ArticleGrid"
 import { SiteSidebar } from "@/components/SiteSidebar"
@@ -20,7 +21,8 @@ export function HomePage() {
   const sort = (params.get("sort") as ArticleSort) ?? "Latest"
   const page = Number(params.get("page") ?? "1")
 
-  const { data: categories } = useCategories()
+  const { i18n } = useTranslation()
+  const { data: categories } = useCategories(i18n.language)
   const activeCategory = categories?.find((c) => c.slug === category)
 
   const { data, isLoading } = useArticles({

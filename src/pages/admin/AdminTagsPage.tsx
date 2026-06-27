@@ -4,6 +4,14 @@ import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import { supportedLanguages } from "@/i18n"
 import { apiErrorMessage } from "@/lib/api"
 import { useAllTags, useCreateTag, useDeleteTag } from "@/lib/queries"
 
@@ -12,11 +20,12 @@ export function AdminTagsPage() {
   const createTag = useCreateTag()
   const deleteTag = useDeleteTag()
   const [name, setName] = useState("")
+  const [language, setLanguage] = useState("en")
 
   const add = async () => {
     if (!name.trim()) return
     try {
-      await createTag.mutateAsync({ name: name.trim() })
+      await createTag.mutateAsync({ name: name.trim(), language })
       setName("")
       toast.success("Tag created")
     } catch (err) {
@@ -43,7 +52,7 @@ export function AdminTagsPage() {
           <CardTitle className="text-base">Add a tag</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Input
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -51,6 +60,18 @@ export function AdminTagsPage() {
               onKeyDown={(e) => e.key === "Enter" && add()}
               className="max-w-xs"
             />
+            <Select value={language} onValueChange={setLanguage}>
+              <SelectTrigger className="w-36">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {Object.entries(supportedLanguages).map(([code, label]) => (
+                  <SelectItem key={code} value={code}>
+                    {label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
             <Button onClick={add} disabled={createTag.isPending}>
               <Plus className="mr-1 size-4" /> Add
             </Button>
@@ -74,7 +95,9 @@ export function AdminTagsPage() {
                 >
                   <Hash className="size-3 text-muted-foreground" />
                   {t.name}
-                  <span className="text-xs text-muted-foreground">({t.articleCount})</span>
+                  <span className="text-xs text-muted-foreground">
+                    {t.language} · {t.articleCount}
+                  </span>
                   <button
                     onClick={() => remove(t.id, t.name)}
                     className="ml-1 flex size-5 items-center justify-center rounded-full hover:bg-destructive/10"
