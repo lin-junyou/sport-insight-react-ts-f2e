@@ -52,9 +52,9 @@ export function HomePage() {
       </section>
 
       <div className="grid gap-8 lg:grid-cols-[1fr_280px]">
-        <div>
+        <div className="min-w-0">
           <Tabs value={sort} onValueChange={(v) => update({ sort: v, page: undefined })}>
-            <TabsList>
+            <TabsList className="max-w-full justify-start overflow-x-auto">
               {sortOptions.map((o) => (
                 <TabsTrigger key={o.value} value={o.value}>
                   {o.label}
