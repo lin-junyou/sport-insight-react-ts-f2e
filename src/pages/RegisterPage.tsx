@@ -1,10 +1,9 @@
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { toast } from "sonner"
-import { Activity } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -12,20 +11,30 @@ import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { api, apiErrorMessage } from "@/lib/api"
 import { useAuth } from "@/store/auth"
+import logo from "@/assets/sport-insight-logo.png"
 import type { AuthResponse } from "@/lib/types"
 
-const schema = z.object({
-  displayName: z.string().min(1, "Display name is required").max(100),
-  email: z.string().email("Enter a valid email"),
-  password: z.string().min(6, "Password must be at least 6 characters"),
-})
-type FormValues = z.infer<typeof schema>
+interface FormValues {
+  displayName: string
+  email: string
+  password: string
+}
 
 export function RegisterPage() {
   const navigate = useNavigate()
   const { t } = useTranslation()
   const setAuth = useAuth((s) => s.setAuth)
   const [loading, setLoading] = useState(false)
+
+  const schema = useMemo(
+    () =>
+      z.object({
+        displayName: z.string().min(1, t("auth.displayNameRequired")).max(100),
+        email: z.string().email(t("auth.invalidEmail")),
+        password: z.string().min(6, t("auth.passwordMin")),
+      }),
+    [t]
+  )
 
   const {
     register,
@@ -51,9 +60,11 @@ export function RegisterPage() {
     <div className="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center px-4">
       <Card>
         <CardHeader className="text-center">
-          <span className="mx-auto mb-2 flex size-10 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Activity className="size-6" />
-          </span>
+          <img
+            src={logo}
+            alt={t("brand")}
+            className="mx-auto mb-2 size-12 rounded-lg object-contain"
+          />
           <CardTitle className="text-2xl">{t("auth.createAccount")}</CardTitle>
           <CardDescription>{t("auth.joinCommunity")}</CardDescription>
         </CardHeader>

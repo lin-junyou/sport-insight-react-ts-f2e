@@ -1,10 +1,9 @@
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import { Link, useLocation, useNavigate } from "react-router-dom"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { toast } from "sonner"
-import { Activity } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -12,13 +11,13 @@ import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { api, apiErrorMessage } from "@/lib/api"
 import { useAuth } from "@/store/auth"
+import logo from "@/assets/sport-insight-logo.png"
 import type { AuthResponse } from "@/lib/types"
 
-const schema = z.object({
-  email: z.string().email("Enter a valid email"),
-  password: z.string().min(1, "Password is required"),
-})
-type FormValues = z.infer<typeof schema>
+interface FormValues {
+  email: string
+  password: string
+}
 
 export function LoginPage() {
   const navigate = useNavigate()
@@ -27,6 +26,15 @@ export function LoginPage() {
   const setAuth = useAuth((s) => s.setAuth)
   const [loading, setLoading] = useState(false)
   const from = (location.state as { from?: string })?.from ?? "/"
+
+  const schema = useMemo(
+    () =>
+      z.object({
+        email: z.string().email(t("auth.invalidEmail")),
+        password: z.string().min(1, t("auth.passwordRequired")),
+      }),
+    [t]
+  )
 
   const {
     register,
@@ -52,9 +60,11 @@ export function LoginPage() {
     <div className="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center px-4">
       <Card>
         <CardHeader className="text-center">
-          <span className="mx-auto mb-2 flex size-10 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Activity className="size-6" />
-          </span>
+          <img
+            src={logo}
+            alt={t("brand")}
+            className="mx-auto mb-2 size-12 rounded-lg object-contain"
+          />
           <CardTitle className="text-2xl">{t("nav.signIn")}</CardTitle>
           <CardDescription>{t("auth.welcomeBack")}</CardDescription>
         </CardHeader>

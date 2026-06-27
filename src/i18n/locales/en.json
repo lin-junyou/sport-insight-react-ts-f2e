@@ -102,7 +102,11 @@
     "creating": "Creating...",
     "alreadyHaveAccount": "Already have an account?",
     "accountCreated": "Account created!",
-    "registrationFailed": "Registration failed"
+    "registrationFailed": "Registration failed",
+    "invalidEmail": "Enter a valid email",
+    "passwordRequired": "Password is required",
+    "displayNameRequired": "Display name is required",
+    "passwordMin": "Password must be at least 6 characters"
   },
   "admin": {
     "nav": {
