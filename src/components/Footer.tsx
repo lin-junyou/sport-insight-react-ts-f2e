@@ -30,7 +30,10 @@ export function Footer() {
           <Link to="/" className="inline-flex shrink-0">
             <img src={logo} alt={t("brand")} className="size-40 object-contain" />
           </Link>
-          <p className="text-sm text-muted-foreground">{t("footer.tagline")}</p>
+          <div>
+            <p className="font-semibold text-foreground">{t("brand")}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{t("footer.tagline")}</p>
+          </div>
         </div>
 
         {columns.map((col) => (
