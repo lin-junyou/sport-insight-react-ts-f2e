@@ -11,8 +11,8 @@ describe("Footer", () => {
       </MemoryRouter>
     )
     expect(screen.getByText("Sport Insight")).toBeInTheDocument()
-    expect(screen.getByText("探索")).toBeInTheDocument()
-    expect(screen.getByText("資源")).toBeInTheDocument()
+    expect(screen.getByText("Explore")).toBeInTheDocument()
+    expect(screen.getByText("Resources")).toBeInTheDocument()
   })
 
   it("links to home and search", () => {

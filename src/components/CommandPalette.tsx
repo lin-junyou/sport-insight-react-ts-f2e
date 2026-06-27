@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 import type { ReactNode } from "react"
 import { Command } from "cmdk"
 import { useNavigate } from "react-router-dom"
+import { useTranslation } from "react-i18next"
 import { Search } from "lucide-react"
 import { useCategories } from "@/lib/queries"
 
@@ -33,6 +34,7 @@ export function CommandPaletteProvider({ children }: { children: ReactNode }) {
   const [hasOpened, setHasOpened] = useState(false)
   const [query, setQuery] = useState("")
   const navigate = useNavigate()
+  const { t } = useTranslation()
   // Only fetch categories once the palette has been opened (it's the sole
   // consumer on pages without a sidebar); the shared query key keeps it cached.
   const { data: categories } = useCategories(hasOpened)
@@ -76,24 +78,24 @@ export function CommandPaletteProvider({ children }: { children: ReactNode }) {
           <Command.Input
             value={query}
             onValueChange={setQuery}
-            placeholder="Search articles, categories..."
+            placeholder={t("command.placeholder")}
             className="h-12 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
           />
         </div>
         <Command.List className="max-h-80 overflow-y-auto p-2">
           <Command.Empty className="py-6 text-center text-sm text-muted-foreground">
-            No results found.
+            {t("command.noResults")}
           </Command.Empty>
           <Command.Group
-            heading="Navigation"
+            heading={t("command.navigation")}
             className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:text-muted-foreground"
           >
-            <Item onSelect={() => go("/")}>首頁</Item>
-            <Item onSelect={() => go("/search")}>全部文章</Item>
+            <Item onSelect={() => go("/")}>{t("nav.home")}</Item>
+            <Item onSelect={() => go("/search")}>{t("command.allArticles")}</Item>
           </Command.Group>
           {categories?.length ? (
             <Command.Group
-              heading="Categories"
+              heading={t("command.categories")}
               className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:text-muted-foreground"
             >
               {categories.map((c) => (
@@ -105,11 +107,11 @@ export function CommandPaletteProvider({ children }: { children: ReactNode }) {
           ) : null}
           {query.trim() ? (
             <Command.Group
-              heading="Search"
+              heading={t("nav.search")}
               className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:text-muted-foreground"
             >
               <Item onSelect={() => go(`/search?q=${encodeURIComponent(query.trim())}`)}>
-                搜尋「{query.trim()}」
+                {t("command.searchFor", { query: query.trim() })}
               </Item>
             </Command.Group>
           ) : null}

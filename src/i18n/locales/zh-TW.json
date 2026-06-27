@@ -1,0 +1,32 @@
+{
+  "brand": "Sport Insight",
+  "nav": {
+    "home": "首頁",
+    "articles": "文章",
+    "search": "搜尋...",
+    "openMenu": "開啟選單",
+    "signIn": "登入",
+    "signOut": "登出",
+    "dashboard": "管理後台"
+  },
+  "command": {
+    "placeholder": "搜尋文章、分類...",
+    "noResults": "找不到結果。",
+    "navigation": "導航",
+    "categories": "分類",
+    "allArticles": "全部文章",
+    "searchFor": "搜尋「{{query}}」"
+  },
+  "footer": {
+    "tagline": "運動科學、訓練、穿戴科技與選手表現的實證內容。",
+    "explore": "探索",
+    "resources": "資源",
+    "subscribe": "訂閱",
+    "register": "註冊",
+    "rss": "RSS",
+    "builtWith": "© {{year}} Sport Insight. 以 .NET 與 React 打造。"
+  },
+  "language": {
+    "label": "語言"
+  }
+}

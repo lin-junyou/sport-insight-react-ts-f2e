@@ -1,4 +1,8 @@
 import "@testing-library/jest-dom"
+import i18n from "@/i18n"
+
+// Force a deterministic UI language for tests (default detection would vary).
+i18n.changeLanguage("en")
 
 // cmdk uses ResizeObserver internally; polyfill it for jsdom
 if (!global.ResizeObserver) {

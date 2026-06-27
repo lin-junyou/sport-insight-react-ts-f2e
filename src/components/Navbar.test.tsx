@@ -26,8 +26,8 @@ describe("Navbar", () => {
   it("renders brand and nav links", () => {
     renderNavbar()
     expect(screen.getByText("Sport Insight")).toBeInTheDocument()
-    expect(screen.getByText("首頁")).toBeInTheDocument()
-    expect(screen.getByText("文章")).toBeInTheDocument()
+    expect(screen.getByText("Home")).toBeInTheDocument()
+    expect(screen.getByText("Articles")).toBeInTheDocument()
   })
 
   it("shows a search trigger and a sign-in button when logged out", () => {
@@ -46,8 +46,8 @@ describe("Navbar", () => {
     await user.click(hamburger)
 
     const dialog = await screen.findByRole("dialog")
-    expect(within(dialog).getByText("首頁")).toBeInTheDocument()
-    expect(within(dialog).getByText("文章")).toBeInTheDocument()
+    expect(within(dialog).getByText("Home")).toBeInTheDocument()
+    expect(within(dialog).getByText("Articles")).toBeInTheDocument()
   })
 
   it("includes a sign-in link inside the mobile menu when logged out", async () => {

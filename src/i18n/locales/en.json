@@ -1,0 +1,32 @@
+{
+  "brand": "Sport Insight",
+  "nav": {
+    "home": "Home",
+    "articles": "Articles",
+    "search": "Search...",
+    "openMenu": "Open menu",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "dashboard": "Dashboard"
+  },
+  "command": {
+    "placeholder": "Search articles, categories...",
+    "noResults": "No results found.",
+    "navigation": "Navigation",
+    "categories": "Categories",
+    "allArticles": "All articles",
+    "searchFor": "Search \"{{query}}\""
+  },
+  "footer": {
+    "tagline": "Evidence-based content on sports science, training, wearable tech, and athlete performance.",
+    "explore": "Explore",
+    "resources": "Resources",
+    "subscribe": "Subscribe",
+    "register": "Register",
+    "rss": "RSS",
+    "builtWith": "© {{year}} Sport Insight. Built with .NET & React."
+  },
+  "language": {
+    "label": "Language"
+  }
+}
