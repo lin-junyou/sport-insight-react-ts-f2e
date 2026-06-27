@@ -1,7 +1,8 @@
 import { useState } from "react"
 import { Link, NavLink, useNavigate } from "react-router-dom"
 import { useTranslation } from "react-i18next"
-import { Activity, LayoutDashboard, LogOut, Menu, Search, User } from "lucide-react"
+import { LayoutDashboard, LogOut, Menu, Search, User } from "lucide-react"
+import logo from "@/assets/sport-insight-logo.png"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -120,9 +121,7 @@ export function Navbar() {
         </Sheet>
 
         <Link to="/" className="flex items-center gap-2 font-semibold">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Activity className="size-5" />
-          </span>
+          <img src={logo} alt={t("brand")} className="size-8 rounded-lg object-contain" />
           <span>{t("brand")}</span>
         </Link>
 

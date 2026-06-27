@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom"
 import { useTranslation } from "react-i18next"
-import { Activity, Rss } from "lucide-react"
+import { Rss } from "lucide-react"
+import logo from "@/assets/sport-insight-logo.png"
 
 const columns = [
   {
@@ -27,9 +28,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-3">
           <Link to="/" className="flex items-center gap-2 font-semibold">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <Activity className="size-5" />
-            </span>
+            <img src={logo} alt={t("brand")} className="size-8 rounded-lg object-contain" />
             {t("brand")}
           </Link>
           <p className="text-sm text-muted-foreground">{t("footer.tagline")}</p>
