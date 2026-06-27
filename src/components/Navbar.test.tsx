@@ -49,4 +49,16 @@ describe("Navbar", () => {
     expect(within(dialog).getByText("首頁")).toBeInTheDocument()
     expect(within(dialog).getByText("文章")).toBeInTheDocument()
   })
+
+  it("includes a sign-in link inside the mobile menu when logged out", async () => {
+    const user = userEvent.setup()
+    renderNavbar()
+
+    await user.click(screen.getByRole("button", { name: /open menu/i }))
+
+    const dialog = await screen.findByRole("dialog")
+    const signIn = within(dialog).getByRole("link", { name: /sign in/i })
+    expect(signIn).toBeInTheDocument()
+    expect(signIn).toHaveAttribute("href", "/login")
+  })
 })
