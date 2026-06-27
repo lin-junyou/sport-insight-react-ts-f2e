@@ -1,8 +1,6 @@
-import { useState } from "react"
-import { Link, useNavigate } from "react-router-dom"
+import { Link, NavLink, useNavigate } from "react-router-dom"
 import { Activity, LayoutDashboard, LogOut, Search, User } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,41 +10,62 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { ThemeToggle } from "@/components/ThemeToggle"
+import { useCommandPalette } from "@/components/CommandPalette"
 import { useAuth } from "@/store/auth"
+
+const navLinks = [
+  { label: "首頁", to: "/" },
+  { label: "文章", to: "/search" },
+]
 
 export function Navbar() {
   const navigate = useNavigate()
+  const { open } = useCommandPalette()
   const user = useAuth((s) => s.user)
   const accessToken = useAuth((s) => s.accessToken)
   const clear = useAuth((s) => s.clear)
-  const [search, setSearch] = useState("")
 
   const isStaff = (user?.roles ?? []).some((r) => r === "Admin" || r === "Editor")
 
-  const onSearch = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (search.trim()) navigate(`/search?q=${encodeURIComponent(search.trim())}`)
-  }
-
   return (
     <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4">
         <Link to="/" className="flex items-center gap-2 font-semibold">
           <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <Activity className="size-5" />
           </span>
-          <span className="hidden sm:inline">Sport Insight</span>
+          <span>Sport Insight</span>
         </Link>
 
-        <form onSubmit={onSearch} className="relative ml-auto w-full max-w-xs">
-          <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search articles..."
-            className="pl-9"
-          />
-        </form>
+        <nav className="hidden items-center gap-1 sm:flex">
+          {navLinks.map((l) => (
+            <NavLink
+              key={l.to}
+              to={l.to}
+              end={l.to === "/"}
+              className={({ isActive }) =>
+                `rounded-md px-3 py-2 text-sm font-medium transition-colors hover:text-foreground ${
+                  isActive ? "text-foreground" : "text-muted-foreground"
+                }`
+              }
+            >
+              {l.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <button
+          type="button"
+          onClick={open}
+          aria-label="Search"
+          className="ml-auto flex items-center gap-2 rounded-lg border bg-muted/40 px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted"
+        >
+          <Search className="size-4" />
+          <span className="hidden md:inline">Search...</span>
+          <kbd className="ml-2 hidden rounded border bg-background px-1.5 font-mono text-xs md:inline">
+            ⌘K
+          </kbd>
+        </button>
 
         <ThemeToggle />
 
