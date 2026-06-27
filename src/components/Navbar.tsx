@@ -1,5 +1,6 @@
+import { useState } from "react"
 import { Link, NavLink, useNavigate } from "react-router-dom"
-import { Activity, LayoutDashboard, LogOut, Search, User } from "lucide-react"
+import { Activity, LayoutDashboard, LogOut, Menu, Search, User } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -12,6 +13,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { ThemeToggle } from "@/components/ThemeToggle"
 import { useCommandPalette } from "@/components/CommandPalette"
 import { useAuth } from "@/store/auth"
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetClose } from "@/components/ui/sheet"
 
 const navLinks = [
   { label: "首頁", to: "/" },
@@ -24,12 +26,47 @@ export function Navbar() {
   const user = useAuth((s) => s.user)
   const accessToken = useAuth((s) => s.accessToken)
   const clear = useAuth((s) => s.clear)
+  const [mobileOpen, setMobileOpen] = useState(false)
 
   const isStaff = (user?.roles ?? []).some((r) => r === "Admin" || r === "Editor")
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:gap-6">
+        <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Open menu"
+            className="sm:hidden"
+            onClick={() => setMobileOpen(true)}
+          >
+            <Menu className="size-5" />
+          </Button>
+          <SheetContent side="left">
+            <SheetHeader>
+              <SheetTitle>Sport Insight</SheetTitle>
+            </SheetHeader>
+            <nav className="flex flex-col gap-1 p-4">
+              {navLinks.map((l) => (
+                <SheetClose key={l.to} asChild>
+                  <NavLink
+                    to={l.to}
+                    end={l.to === "/"}
+                    className={({ isActive }) =>
+                      `rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-foreground ${
+                        isActive ? "text-foreground" : "text-muted-foreground"
+                      }`
+                    }
+                  >
+                    {l.label}
+                  </NavLink>
+                </SheetClose>
+              ))}
+            </nav>
+          </SheetContent>
+        </Sheet>
+
         <Link to="/" className="flex items-center gap-2 font-semibold">
           <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <Activity className="size-5" />
