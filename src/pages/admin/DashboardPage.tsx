@@ -1,35 +1,37 @@
 import { Link } from "react-router-dom"
 import { Eye, FileText, FolderTree, MessageSquare, Tags, Users } from "lucide-react"
 import { formatDistanceToNow } from "date-fns"
+import { useTranslation } from "react-i18next"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useDashboardStats } from "@/lib/queries"
 
 export function DashboardPage() {
+  const { t } = useTranslation()
   const { data, isLoading } = useDashboardStats()
 
   const stats = [
     {
-      label: "Articles",
+      label: t("admin.dashboard.statArticles"),
       value: data?.totalArticles,
       icon: FileText,
-      hint: `${data?.publishedArticles ?? 0} published`,
+      hint: t("admin.dashboard.published", { count: data?.publishedArticles ?? 0 }),
     },
-    { label: "Total views", value: data?.totalViews, icon: Eye },
+    { label: t("admin.dashboard.statViews"), value: data?.totalViews, icon: Eye },
     {
-      label: "Comments",
+      label: t("admin.dashboard.statComments"),
       value: data?.totalComments,
       icon: MessageSquare,
-      hint: `${data?.pendingComments ?? 0} pending`,
+      hint: t("admin.dashboard.pending", { count: data?.pendingComments ?? 0 }),
     },
-    { label: "Categories", value: data?.totalCategories, icon: FolderTree },
-    { label: "Tags", value: data?.totalTags, icon: Tags },
-    { label: "Users", value: data?.totalUsers, icon: Users },
+    { label: t("admin.dashboard.statCategories"), value: data?.totalCategories, icon: FolderTree },
+    { label: t("admin.dashboard.statTags"), value: data?.totalTags, icon: Tags },
+    { label: t("admin.dashboard.statUsers"), value: data?.totalUsers, icon: Users },
   ]
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Dashboard</h1>
+      <h1 className="text-2xl font-bold">{t("nav.dashboard")}</h1>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {stats.map((s) => (
@@ -53,7 +55,7 @@ export function DashboardPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Recent articles</CardTitle>
+            <CardTitle className="text-base">{t("admin.dashboard.recentArticles")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             {data?.recentArticles.length ? (
@@ -65,19 +67,19 @@ export function DashboardPage() {
                 >
                   <span className="truncate">{a.title}</span>
                   <span className="ml-2 shrink-0 text-xs text-muted-foreground">
-                    {a.viewCount} views
+                    {t("admin.dashboard.views", { count: a.viewCount })}
                   </span>
                 </Link>
               ))
             ) : (
-              <p className="text-sm text-muted-foreground">No articles yet.</p>
+              <p className="text-sm text-muted-foreground">{t("admin.dashboard.noArticles")}</p>
             )}
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Recent comments</CardTitle>
+            <CardTitle className="text-base">{t("admin.dashboard.recentComments")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             {data?.recentComments.length ? (
@@ -91,7 +93,7 @@ export function DashboardPage() {
                 </div>
               ))
             ) : (
-              <p className="text-sm text-muted-foreground">No comments yet.</p>
+              <p className="text-sm text-muted-foreground">{t("admin.dashboard.noComments")}</p>
             )}
           </CardContent>
         </Card>

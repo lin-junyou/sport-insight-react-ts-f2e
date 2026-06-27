@@ -2,6 +2,7 @@ import { useState } from "react"
 import { Check, Trash2, X } from "lucide-react"
 import { formatDistanceToNow } from "date-fns"
 import { toast } from "sonner"
+import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -25,6 +26,7 @@ const statusVariant: Record<CommentStatus, "default" | "secondary" | "destructiv
 }
 
 export function AdminCommentsPage() {
+  const { t } = useTranslation()
   const [filter, setFilter] = useState<string>("all")
   const [page, setPage] = useState(1)
   const status = filter === "all" ? undefined : filter
@@ -35,17 +37,21 @@ export function AdminCommentsPage() {
   const moderate = async (id: string, newStatus: CommentStatus) => {
     try {
       await setStatus.mutateAsync({ id, status: newStatus })
-      toast.success(`Comment ${newStatus.toLowerCase()}`)
+      toast.success(
+        newStatus === "Approved"
+          ? t("admin.comments.toastApproved")
+          : t("admin.comments.toastRejected")
+      )
     } catch (err) {
       toast.error(apiErrorMessage(err))
     }
   }
 
   const remove = async (id: string) => {
-    if (!confirm("Delete this comment?")) return
+    if (!confirm(t("admin.comments.deleteConfirm"))) return
     try {
       await deleteComment.mutateAsync(id)
-      toast.success("Comment deleted")
+      toast.success(t("admin.comments.deleted"))
     } catch (err) {
       toast.error(apiErrorMessage(err))
     }
@@ -53,7 +59,7 @@ export function AdminCommentsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Comments</h1>
+      <h1 className="text-2xl font-bold">{t("admin.nav.comments")}</h1>
 
       <Tabs
         value={filter}
@@ -63,10 +69,10 @@ export function AdminCommentsPage() {
         }}
       >
         <TabsList>
-          <TabsTrigger value="all">All</TabsTrigger>
-          <TabsTrigger value="Pending">Pending</TabsTrigger>
-          <TabsTrigger value="Approved">Approved</TabsTrigger>
-          <TabsTrigger value="Rejected">Rejected</TabsTrigger>
+          <TabsTrigger value="all">{t("admin.common.all")}</TabsTrigger>
+          <TabsTrigger value="Pending">{t("admin.comments.pending")}</TabsTrigger>
+          <TabsTrigger value="Approved">{t("admin.comments.approved")}</TabsTrigger>
+          <TabsTrigger value="Rejected">{t("admin.comments.rejected")}</TabsTrigger>
         </TabsList>
       </Tabs>
 
@@ -74,10 +80,10 @@ export function AdminCommentsPage() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Comment</TableHead>
-              <TableHead>Author</TableHead>
-              <TableHead>Article</TableHead>
-              <TableHead>Status</TableHead>
+              <TableHead>{t("admin.comments.comment")}</TableHead>
+              <TableHead>{t("admin.comments.author")}</TableHead>
+              <TableHead>{t("admin.comments.article")}</TableHead>
+              <TableHead>{t("admin.common.status")}</TableHead>
               <TableHead className="w-32" />
             </TableRow>
           </TableHeader>
@@ -85,7 +91,7 @@ export function AdminCommentsPage() {
             {isLoading ? (
               <TableRow>
                 <TableCell colSpan={5} className="py-10 text-center text-muted-foreground">
-                  Loading...
+                  {t("admin.common.loading")}
                 </TableCell>
               </TableRow>
             ) : data?.items.length ? (
@@ -134,7 +140,7 @@ export function AdminCommentsPage() {
             ) : (
               <TableRow>
                 <TableCell colSpan={5} className="py-10 text-center text-muted-foreground">
-                  No comments found.
+                  {t("admin.comments.empty")}
                 </TableCell>
               </TableRow>
             )}

@@ -10,6 +10,7 @@ import {
   Tags,
   ArrowLeft,
 } from "lucide-react"
+import { useTranslation } from "react-i18next"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import {
@@ -23,15 +24,6 @@ import {
 import { ThemeToggle } from "@/components/ThemeToggle"
 import { useAuth } from "@/store/auth"
 
-const navItems = [
-  { to: "/admin", label: "Dashboard", icon: LayoutDashboard, end: true },
-  { to: "/admin/articles", label: "Articles", icon: FileText },
-  { to: "/admin/categories", label: "Categories", icon: FolderTree },
-  { to: "/admin/tags", label: "Tags", icon: Tags },
-  { to: "/admin/comments", label: "Comments", icon: MessageSquare },
-  { to: "/admin/media", label: "Media", icon: Image },
-]
-
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
     "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
@@ -41,14 +33,26 @@ const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   )
 
 export function AdminLayout() {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const user = useAuth((s) => s.user)
   const [mobileOpen, setMobileOpen] = useState(false)
 
+  const navItems = [
+    { to: "/admin", label: t("nav.dashboard"), icon: LayoutDashboard, end: true },
+    { to: "/admin/articles", label: t("nav.articles"), icon: FileText },
+    { to: "/admin/categories", label: t("admin.nav.categories"), icon: FolderTree },
+    { to: "/admin/tags", label: t("admin.nav.tags"), icon: Tags },
+    { to: "/admin/comments", label: t("admin.nav.comments"), icon: MessageSquare },
+    { to: "/admin/media", label: t("admin.nav.media"), icon: Image },
+  ]
+
   return (
     <div className="flex min-h-screen bg-muted/30">
       <aside className="hidden w-60 flex-col border-r bg-background md:flex">
-        <div className="flex h-16 items-center border-b px-6 font-semibold">Sport Insight CMS</div>
+        <div className="flex h-16 items-center border-b px-6 font-semibold">
+          {t("admin.nav.cms")}
+        </div>
         <nav className="flex-1 space-y-1 p-3">
           {navItems.map((item) => (
             <NavLink key={item.to} to={item.to} end={item.end} className={navLinkClass}>
@@ -59,7 +63,7 @@ export function AdminLayout() {
         </nav>
         <div className="border-t p-3">
           <Button variant="ghost" className="w-full justify-start" onClick={() => navigate("/")}>
-            <ArrowLeft className="mr-2 size-4" /> Back to site
+            <ArrowLeft className="mr-2 size-4" /> {t("admin.nav.backToSite")}
           </Button>
         </div>
       </aside>
@@ -69,13 +73,18 @@ export function AdminLayout() {
           <div className="flex items-center gap-2">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" aria-label="Open menu" className="md:hidden">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={t("nav.openMenu")}
+                  className="md:hidden"
+                >
                   <Menu className="size-5" />
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="flex flex-col">
                 <SheetHeader>
-                  <SheetTitle>Sport Insight CMS</SheetTitle>
+                  <SheetTitle>{t("admin.nav.cms")}</SheetTitle>
                 </SheetHeader>
                 <nav className="flex-1 space-y-1 p-3">
                   {navItems.map((item) => (
@@ -94,13 +103,15 @@ export function AdminLayout() {
                       className="w-full justify-start"
                       onClick={() => navigate("/")}
                     >
-                      <ArrowLeft className="mr-2 size-4" /> Back to site
+                      <ArrowLeft className="mr-2 size-4" /> {t("admin.nav.backToSite")}
                     </Button>
                   </SheetClose>
                 </div>
               </SheetContent>
             </Sheet>
-            <span className="text-sm text-muted-foreground">Welcome, {user?.displayName}</span>
+            <span className="text-sm text-muted-foreground">
+              {t("admin.nav.welcome", { name: user?.displayName })}
+            </span>
           </div>
           <ThemeToggle />
         </header>

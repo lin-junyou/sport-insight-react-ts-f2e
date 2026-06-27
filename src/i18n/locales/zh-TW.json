@@ -103,5 +103,121 @@
     "alreadyHaveAccount": "已有帳號？",
     "accountCreated": "帳號已建立！",
     "registrationFailed": "註冊失敗"
+  },
+  "admin": {
+    "nav": {
+      "cms": "Sport Insight CMS",
+      "backToSite": "返回網站",
+      "welcome": "歡迎，{{name}}",
+      "categories": "分類",
+      "tags": "標籤",
+      "comments": "留言",
+      "media": "媒體"
+    },
+    "common": {
+      "loading": "載入中...",
+      "all": "全部",
+      "published": "已發布",
+      "title": "標題",
+      "category": "分類",
+      "status": "狀態",
+      "views": "瀏覽數",
+      "updated": "更新時間",
+      "cancel": "取消",
+      "save": "儲存",
+      "add": "新增",
+      "upload": "上傳",
+      "back": "返回",
+      "name": "名稱",
+      "uploadFailed": "上傳失敗"
+    },
+    "dashboard": {
+      "statArticles": "文章",
+      "statViews": "總瀏覽數",
+      "statComments": "留言",
+      "statCategories": "分類",
+      "statTags": "標籤",
+      "statUsers": "使用者",
+      "published": "{{count}} 篇已發布",
+      "pending": "{{count}} 篇待審",
+      "recentArticles": "最新文章",
+      "noArticles": "尚無文章。",
+      "views": "{{count}} 次瀏覽",
+      "recentComments": "最新留言",
+      "noComments": "尚無留言。"
+    },
+    "articles": {
+      "newArticle": "新增文章",
+      "drafts": "草稿",
+      "empty": "找不到文章。",
+      "deleteConfirm": "確定要刪除「{{title}}」？此操作無法復原。",
+      "deleted": "文章已刪除"
+    },
+    "comments": {
+      "pending": "待審",
+      "approved": "已核准",
+      "rejected": "已拒絕",
+      "comment": "留言",
+      "author": "作者",
+      "article": "文章",
+      "empty": "找不到留言。",
+      "deleteConfirm": "確定要刪除這則留言？",
+      "deleted": "留言已刪除",
+      "toastApproved": "留言已核准",
+      "toastRejected": "留言已拒絕"
+    },
+    "media": {
+      "title": "媒體庫",
+      "uploaded": "上傳成功",
+      "urlCopied": "URL 已複製",
+      "deleteConfirm": "確定要刪除此檔案？",
+      "deleted": "已刪除",
+      "empty": "尚無媒體。請上傳第一張圖片。"
+    },
+    "editor": {
+      "editTitle": "編輯文章",
+      "newTitle": "新增文章",
+      "saveDraft": "儲存草稿",
+      "publish": "發布",
+      "summary": "摘要",
+      "selectCategory": "選擇分類",
+      "statusDraft": "草稿",
+      "statusArchived": "已封存",
+      "tagsLabel": "標籤（以逗號分隔）",
+      "tagsPlaceholder": "VO2 Max, Recovery, Strength",
+      "coverImage": "封面圖片",
+      "coverPlaceholder": "https://... 或上傳",
+      "content": "內容",
+      "loading": "載入文章中...",
+      "titleRequired": "標題為必填",
+      "categoryRequired": "請選擇分類",
+      "contentRequired": "內容為必填",
+      "coverUploaded": "封面已上傳",
+      "updated": "文章已更新",
+      "created": "文章已建立",
+      "saveFailed": "無法儲存文章"
+    },
+    "categories": {
+      "title": "分類",
+      "newCategory": "新增分類",
+      "slug": "Slug",
+      "description": "描述",
+      "editTitle": "編輯分類",
+      "nameRequired": "名稱為必填",
+      "updated": "分類已更新",
+      "created": "分類已建立",
+      "deleted": "分類已刪除",
+      "deleteConfirm": "確定要刪除「{{name}}」分類？"
+    },
+    "tags": {
+      "title": "標籤",
+      "addTag": "新增標籤",
+      "namePlaceholder": "標籤名稱",
+      "allTags": "所有標籤",
+      "empty": "尚無標籤。",
+      "deleteConfirm": "確定要刪除「{{name}}」標籤？",
+      "created": "標籤已建立",
+      "deleted": "標籤已刪除"
+    }
   }
 }

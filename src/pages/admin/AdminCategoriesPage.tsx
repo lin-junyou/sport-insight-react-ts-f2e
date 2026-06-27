@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { Pencil, Plus, Trash2 } from "lucide-react"
 import { toast } from "sonner"
+import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -38,6 +39,7 @@ import {
 import type { Category } from "@/lib/types"
 
 export function AdminCategoriesPage() {
+  const { t } = useTranslation()
   const { data: categories, isLoading } = useCategories()
   const createCategory = useCreateCategory()
   const updateCategory = useUpdateCategory()
@@ -66,14 +68,14 @@ export function AdminCategoriesPage() {
   }
 
   const save = async () => {
-    if (!name.trim()) return toast.error("Name is required")
+    if (!name.trim()) return toast.error(t("admin.categories.nameRequired"))
     try {
       if (editing) {
         await updateCategory.mutateAsync({ id: editing.id, name, description, language })
-        toast.success("Category updated")
+        toast.success(t("admin.categories.updated"))
       } else {
         await createCategory.mutateAsync({ name, description, language })
-        toast.success("Category created")
+        toast.success(t("admin.categories.created"))
       }
       setOpen(false)
     } catch (err) {
@@ -82,10 +84,10 @@ export function AdminCategoriesPage() {
   }
 
   const remove = async (c: Category) => {
-    if (!confirm(`Delete category "${c.name}"?`)) return
+    if (!confirm(t("admin.categories.deleteConfirm", { name: c.name }))) return
     try {
       await deleteCategory.mutateAsync(c.id)
-      toast.success("Category deleted")
+      toast.success(t("admin.categories.deleted"))
     } catch (err) {
       toast.error(apiErrorMessage(err))
     }
@@ -94,9 +96,9 @@ export function AdminCategoriesPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Categories</h1>
+        <h1 className="text-2xl font-bold">{t("admin.categories.title")}</h1>
         <Button onClick={openNew}>
-          <Plus className="mr-1 size-4" /> New category
+          <Plus className="mr-1 size-4" /> {t("admin.categories.newCategory")}
         </Button>
       </div>
 
@@ -104,10 +106,10 @@ export function AdminCategoriesPage() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Name</TableHead>
-              <TableHead>Slug</TableHead>
-              <TableHead>Language</TableHead>
-              <TableHead className="text-right">Articles</TableHead>
+              <TableHead>{t("admin.common.name")}</TableHead>
+              <TableHead>{t("admin.categories.slug")}</TableHead>
+              <TableHead>{t("language.label")}</TableHead>
+              <TableHead className="text-right">{t("nav.articles")}</TableHead>
               <TableHead className="w-24" />
             </TableRow>
           </TableHeader>
@@ -115,7 +117,7 @@ export function AdminCategoriesPage() {
             {isLoading ? (
               <TableRow>
                 <TableCell colSpan={5} className="py-10 text-center text-muted-foreground">
-                  Loading...
+                  {t("admin.common.loading")}
                 </TableCell>
               </TableRow>
             ) : (
@@ -145,15 +147,17 @@ export function AdminCategoriesPage() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>{editing ? "Edit category" : "New category"}</DialogTitle>
+            <DialogTitle>
+              {editing ? t("admin.categories.editTitle") : t("admin.categories.newCategory")}
+            </DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="cat-name">Name</Label>
+              <Label htmlFor="cat-name">{t("admin.common.name")}</Label>
               <Input id="cat-name" value={name} onChange={(e) => setName(e.target.value)} />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="cat-desc">Description</Label>
+              <Label htmlFor="cat-desc">{t("admin.categories.description")}</Label>
               <Textarea
                 id="cat-desc"
                 value={description}
@@ -162,7 +166,7 @@ export function AdminCategoriesPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label>Language</Label>
+              <Label>{t("language.label")}</Label>
               <Select value={language} onValueChange={setLanguage}>
                 <SelectTrigger>
                   <SelectValue />
@@ -179,9 +183,9 @@ export function AdminCategoriesPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setOpen(false)}>
-              Cancel
+              {t("admin.common.cancel")}
             </Button>
-            <Button onClick={save}>Save</Button>
+            <Button onClick={save}>{t("admin.common.save")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

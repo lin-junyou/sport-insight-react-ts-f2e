@@ -103,5 +103,121 @@
     "alreadyHaveAccount": "Already have an account?",
     "accountCreated": "Account created!",
     "registrationFailed": "Registration failed"
+  },
+  "admin": {
+    "nav": {
+      "cms": "Sport Insight CMS",
+      "backToSite": "Back to site",
+      "welcome": "Welcome, {{name}}",
+      "categories": "Categories",
+      "tags": "Tags",
+      "comments": "Comments",
+      "media": "Media"
+    },
+    "common": {
+      "loading": "Loading...",
+      "all": "All",
+      "published": "Published",
+      "title": "Title",
+      "category": "Category",
+      "status": "Status",
+      "views": "Views",
+      "updated": "Updated",
+      "cancel": "Cancel",
+      "save": "Save",
+      "add": "Add",
+      "upload": "Upload",
+      "back": "Back",
+      "name": "Name",
+      "uploadFailed": "Upload failed"
+    },
+    "dashboard": {
+      "statArticles": "Articles",
+      "statViews": "Total views",
+      "statComments": "Comments",
+      "statCategories": "Categories",
+      "statTags": "Tags",
+      "statUsers": "Users",
+      "published": "{{count}} published",
+      "pending": "{{count}} pending",
+      "recentArticles": "Recent articles",
+      "noArticles": "No articles yet.",
+      "views": "{{count}} views",
+      "recentComments": "Recent comments",
+      "noComments": "No comments yet."
+    },
+    "articles": {
+      "newArticle": "New article",
+      "drafts": "Drafts",
+      "empty": "No articles found.",
+      "deleteConfirm": "Delete \"{{title}}\"? This cannot be undone.",
+      "deleted": "Article deleted"
+    },
+    "comments": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "comment": "Comment",
+      "author": "Author",
+      "article": "Article",
+      "empty": "No comments found.",
+      "deleteConfirm": "Delete this comment?",
+      "deleted": "Comment deleted",
+      "toastApproved": "Comment approved",
+      "toastRejected": "Comment rejected"
+    },
+    "media": {
+      "title": "Media library",
+      "uploaded": "Uploaded",
+      "urlCopied": "URL copied",
+      "deleteConfirm": "Delete this file?",
+      "deleted": "Deleted",
+      "empty": "No media yet. Upload your first image."
+    },
+    "editor": {
+      "editTitle": "Edit article",
+      "newTitle": "New article",
+      "saveDraft": "Save draft",
+      "publish": "Publish",
+      "summary": "Summary",
+      "selectCategory": "Select category",
+      "statusDraft": "Draft",
+      "statusArchived": "Archived",
+      "tagsLabel": "Tags (comma separated)",
+      "tagsPlaceholder": "VO2 Max, Recovery, Strength",
+      "coverImage": "Cover image",
+      "coverPlaceholder": "https://... or upload",
+      "content": "Content",
+      "loading": "Loading article...",
+      "titleRequired": "Title is required",
+      "categoryRequired": "Select a category",
+      "contentRequired": "Content is required",
+      "coverUploaded": "Cover uploaded",
+      "updated": "Article updated",
+      "created": "Article created",
+      "saveFailed": "Could not save article"
+    },
+    "categories": {
+      "title": "Categories",
+      "newCategory": "New category",
+      "slug": "Slug",
+      "description": "Description",
+      "editTitle": "Edit category",
+      "nameRequired": "Name is required",
+      "updated": "Category updated",
+      "created": "Category created",
+      "deleted": "Category deleted",
+      "deleteConfirm": "Delete category \"{{name}}\"?"
+    },
+    "tags": {
+      "title": "Tags",
+      "addTag": "Add a tag",
+      "namePlaceholder": "Tag name",
+      "allTags": "All tags",
+      "empty": "No tags yet.",
+      "deleteConfirm": "Delete tag \"{{name}}\"?",
+      "created": "Tag created",
+      "deleted": "Tag deleted"
+    }
   }
 }

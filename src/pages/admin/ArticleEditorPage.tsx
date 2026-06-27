@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
 import { ArrowLeft, Upload } from "lucide-react"
 import { toast } from "sonner"
+import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -27,6 +28,7 @@ import {
 import type { ArticleStatus } from "@/lib/types"
 
 export function ArticleEditorPage() {
+  const { t } = useTranslation()
   const { id } = useParams()
   const isEdit = !!id
   const navigate = useNavigate()
@@ -56,7 +58,7 @@ export function ArticleEditorPage() {
       setCoverImageUrl(article.coverImageUrl ?? "")
       setLanguage(article.language)
       setCategoryId(article.categoryId)
-      setTagsInput(article.tags.map((t) => t.name).join(", "))
+      setTagsInput(article.tags.map((tag) => tag.name).join(", "))
       setStatusValue(article.status)
       setContent(article.contentMarkdown)
       setReady(true)
@@ -73,16 +75,16 @@ export function ArticleEditorPage() {
     try {
       const media = await uploadMedia.mutateAsync(file)
       setCoverImageUrl(media.url)
-      toast.success("Cover uploaded")
+      toast.success(t("admin.editor.coverUploaded"))
     } catch (err) {
-      toast.error(apiErrorMessage(err, "Upload failed"))
+      toast.error(apiErrorMessage(err, t("admin.common.uploadFailed")))
     }
   }
 
   const save = async (publish?: boolean) => {
-    if (!title.trim()) return toast.error("Title is required")
-    if (!categoryId) return toast.error("Select a category")
-    if (!content.trim()) return toast.error("Content is required")
+    if (!title.trim()) return toast.error(t("admin.editor.titleRequired"))
+    if (!categoryId) return toast.error(t("admin.editor.categoryRequired"))
+    if (!content.trim()) return toast.error(t("admin.editor.contentRequired"))
 
     const payload = {
       title: title.trim(),
@@ -92,7 +94,7 @@ export function ArticleEditorPage() {
       categoryId,
       tags: tagsInput
         .split(",")
-        .map((t) => t.trim())
+        .map((s) => s.trim())
         .filter(Boolean),
       status: (publish ? "Published" : statusValue) as ArticleStatus,
       language,
@@ -101,19 +103,19 @@ export function ArticleEditorPage() {
     try {
       if (isEdit) {
         await updateArticle.mutateAsync(payload)
-        toast.success("Article updated")
+        toast.success(t("admin.editor.updated"))
       } else {
         await createArticle.mutateAsync(payload)
-        toast.success("Article created")
+        toast.success(t("admin.editor.created"))
       }
       navigate("/admin/articles")
     } catch (err) {
-      toast.error(apiErrorMessage(err, "Could not save article"))
+      toast.error(apiErrorMessage(err, t("admin.editor.saveFailed")))
     }
   }
 
   if (isEdit && isLoading) {
-    return <p className="text-muted-foreground">Loading article...</p>
+    return <p className="text-muted-foreground">{t("admin.editor.loading")}</p>
   }
 
   const saving = createArticle.isPending || updateArticle.isPending
@@ -122,29 +124,31 @@ export function ArticleEditorPage() {
     <div className="mx-auto max-w-4xl space-y-6">
       <div className="flex items-center justify-between">
         <Button variant="ghost" onClick={() => navigate("/admin/articles")}>
-          <ArrowLeft className="mr-1 size-4" /> Back
+          <ArrowLeft className="mr-1 size-4" /> {t("admin.common.back")}
         </Button>
         <div className="flex gap-2">
           <Button variant="outline" onClick={() => save(false)} disabled={saving}>
-            Save {statusValue === "Published" ? "" : "draft"}
+            {statusValue === "Published" ? t("admin.common.save") : t("admin.editor.saveDraft")}
           </Button>
           <Button onClick={() => save(true)} disabled={saving}>
-            Publish
+            {t("admin.editor.publish")}
           </Button>
         </div>
       </div>
 
-      <h1 className="text-2xl font-bold">{isEdit ? "Edit article" : "New article"}</h1>
+      <h1 className="text-2xl font-bold">
+        {isEdit ? t("admin.editor.editTitle") : t("admin.editor.newTitle")}
+      </h1>
 
       <Card>
         <CardContent className="space-y-5 pt-6">
           <div className="space-y-2">
-            <Label htmlFor="title">Title</Label>
+            <Label htmlFor="title">{t("admin.common.title")}</Label>
             <Input id="title" value={title} onChange={(e) => setTitle(e.target.value)} />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="summary">Summary</Label>
+            <Label htmlFor="summary">{t("admin.editor.summary")}</Label>
             <Textarea
               id="summary"
               value={summary}
@@ -154,7 +158,7 @@ export function ArticleEditorPage() {
           </div>
 
           <div className="space-y-2">
-            <Label>Language</Label>
+            <Label>{t("language.label")}</Label>
             <Select
               value={language}
               onValueChange={(v) => {
@@ -177,10 +181,10 @@ export function ArticleEditorPage() {
 
           <div className="grid gap-5 sm:grid-cols-2">
             <div className="space-y-2">
-              <Label>Category</Label>
+              <Label>{t("admin.common.category")}</Label>
               <Select value={categoryId} onValueChange={setCategoryId}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Select category" />
+                  <SelectValue placeholder={t("admin.editor.selectCategory")} />
                 </SelectTrigger>
                 <SelectContent>
                   {categories?.map((c) => (
@@ -193,42 +197,42 @@ export function ArticleEditorPage() {
             </div>
 
             <div className="space-y-2">
-              <Label>Status</Label>
+              <Label>{t("admin.common.status")}</Label>
               <Select value={statusValue} onValueChange={(v) => setStatusValue(v as ArticleStatus)}>
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="Draft">Draft</SelectItem>
-                  <SelectItem value="Published">Published</SelectItem>
-                  <SelectItem value="Archived">Archived</SelectItem>
+                  <SelectItem value="Draft">{t("admin.editor.statusDraft")}</SelectItem>
+                  <SelectItem value="Published">{t("admin.common.published")}</SelectItem>
+                  <SelectItem value="Archived">{t("admin.editor.statusArchived")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="tags">Tags (comma separated)</Label>
+            <Label htmlFor="tags">{t("admin.editor.tagsLabel")}</Label>
             <Input
               id="tags"
               value={tagsInput}
               onChange={(e) => setTagsInput(e.target.value)}
-              placeholder="VO2 Max, Recovery, Strength"
+              placeholder={t("admin.editor.tagsPlaceholder")}
             />
           </div>
 
           <div className="space-y-2">
-            <Label>Cover image</Label>
+            <Label>{t("admin.editor.coverImage")}</Label>
             <div className="flex gap-2">
               <Input
                 value={coverImageUrl}
                 onChange={(e) => setCoverImageUrl(e.target.value)}
-                placeholder="https://... or upload"
+                placeholder={t("admin.editor.coverPlaceholder")}
               />
               <Button variant="outline" asChild disabled={uploadMedia.isPending}>
                 <label className="cursor-pointer">
                   <Upload className="mr-1 size-4" />
-                  Upload
+                  {t("admin.common.upload")}
                   <input
                     type="file"
                     accept="image/*"
@@ -248,7 +252,7 @@ export function ArticleEditorPage() {
           </div>
 
           <div className="space-y-2">
-            <Label>Content</Label>
+            <Label>{t("admin.editor.content")}</Label>
             {ready && <MarkdownEditor initialValue={content} onChange={setContent} />}
           </div>
         </CardContent>

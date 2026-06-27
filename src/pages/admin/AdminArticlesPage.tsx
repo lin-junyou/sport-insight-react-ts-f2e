@@ -3,6 +3,7 @@ import { Link } from "react-router-dom"
 import { Pencil, Plus, Trash2 } from "lucide-react"
 import { format } from "date-fns"
 import { toast } from "sonner"
+import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import {
@@ -20,6 +21,7 @@ import { useAdminArticles, useDeleteArticle } from "@/lib/queries"
 import type { ArticleStatus } from "@/lib/types"
 
 export function AdminArticlesPage() {
+  const { t } = useTranslation()
   const [statusFilter, setStatusFilter] = useState<string>("all")
   const [page, setPage] = useState(1)
   const status = statusFilter === "all" ? undefined : (statusFilter as ArticleStatus)
@@ -27,10 +29,10 @@ export function AdminArticlesPage() {
   const deleteArticle = useDeleteArticle()
 
   const onDelete = async (id: string, title: string) => {
-    if (!confirm(`Delete "${title}"? This cannot be undone.`)) return
+    if (!confirm(t("admin.articles.deleteConfirm", { title }))) return
     try {
       await deleteArticle.mutateAsync(id)
-      toast.success("Article deleted")
+      toast.success(t("admin.articles.deleted"))
     } catch (err) {
       toast.error(apiErrorMessage(err))
     }
@@ -39,10 +41,10 @@ export function AdminArticlesPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Articles</h1>
+        <h1 className="text-2xl font-bold">{t("nav.articles")}</h1>
         <Button asChild>
           <Link to="/admin/articles/new">
-            <Plus className="mr-1 size-4" /> New article
+            <Plus className="mr-1 size-4" /> {t("admin.articles.newArticle")}
           </Link>
         </Button>
       </div>
@@ -55,9 +57,9 @@ export function AdminArticlesPage() {
         }}
       >
         <TabsList>
-          <TabsTrigger value="all">All</TabsTrigger>
-          <TabsTrigger value="Published">Published</TabsTrigger>
-          <TabsTrigger value="Draft">Drafts</TabsTrigger>
+          <TabsTrigger value="all">{t("admin.common.all")}</TabsTrigger>
+          <TabsTrigger value="Published">{t("admin.common.published")}</TabsTrigger>
+          <TabsTrigger value="Draft">{t("admin.articles.drafts")}</TabsTrigger>
         </TabsList>
       </Tabs>
 
@@ -65,11 +67,11 @@ export function AdminArticlesPage() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Title</TableHead>
-              <TableHead>Category</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead className="text-right">Views</TableHead>
-              <TableHead>Updated</TableHead>
+              <TableHead>{t("admin.common.title")}</TableHead>
+              <TableHead>{t("admin.common.category")}</TableHead>
+              <TableHead>{t("admin.common.status")}</TableHead>
+              <TableHead className="text-right">{t("admin.common.views")}</TableHead>
+              <TableHead>{t("admin.common.updated")}</TableHead>
               <TableHead className="w-24" />
             </TableRow>
           </TableHeader>
@@ -77,7 +79,7 @@ export function AdminArticlesPage() {
             {isLoading ? (
               <TableRow>
                 <TableCell colSpan={6} className="py-10 text-center text-muted-foreground">
-                  Loading...
+                  {t("admin.common.loading")}
                 </TableCell>
               </TableRow>
             ) : data?.items.length ? (
@@ -111,7 +113,7 @@ export function AdminArticlesPage() {
             ) : (
               <TableRow>
                 <TableCell colSpan={6} className="py-10 text-center text-muted-foreground">
-                  No articles found.
+                  {t("admin.articles.empty")}
                 </TableCell>
               </TableRow>
             )}

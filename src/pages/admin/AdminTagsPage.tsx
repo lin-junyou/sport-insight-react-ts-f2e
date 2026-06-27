@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { Hash, Plus, Trash2 } from "lucide-react"
 import { toast } from "sonner"
+import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -16,6 +17,7 @@ import { apiErrorMessage } from "@/lib/api"
 import { useAllTags, useCreateTag, useDeleteTag } from "@/lib/queries"
 
 export function AdminTagsPage() {
+  const { t } = useTranslation()
   const { data: tags, isLoading } = useAllTags()
   const createTag = useCreateTag()
   const deleteTag = useDeleteTag()
@@ -27,17 +29,17 @@ export function AdminTagsPage() {
     try {
       await createTag.mutateAsync({ name: name.trim(), language })
       setName("")
-      toast.success("Tag created")
+      toast.success(t("admin.tags.created"))
     } catch (err) {
       toast.error(apiErrorMessage(err))
     }
   }
 
   const remove = async (id: string, tagName: string) => {
-    if (!confirm(`Delete tag "${tagName}"?`)) return
+    if (!confirm(t("admin.tags.deleteConfirm", { name: tagName }))) return
     try {
       await deleteTag.mutateAsync(id)
-      toast.success("Tag deleted")
+      toast.success(t("admin.tags.deleted"))
     } catch (err) {
       toast.error(apiErrorMessage(err))
     }
@@ -45,18 +47,18 @@ export function AdminTagsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Tags</h1>
+      <h1 className="text-2xl font-bold">{t("admin.tags.title")}</h1>
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Add a tag</CardTitle>
+          <CardTitle className="text-base">{t("admin.tags.addTag")}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex flex-wrap gap-2">
             <Input
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Tag name"
+              placeholder={t("admin.tags.namePlaceholder")}
               onKeyDown={(e) => e.key === "Enter" && add()}
               className="max-w-xs"
             />
@@ -73,7 +75,7 @@ export function AdminTagsPage() {
               </SelectContent>
             </Select>
             <Button onClick={add} disabled={createTag.isPending}>
-              <Plus className="mr-1 size-4" /> Add
+              <Plus className="mr-1 size-4" /> {t("admin.common.add")}
             </Button>
           </div>
         </CardContent>
@@ -81,25 +83,25 @@ export function AdminTagsPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">All tags</CardTitle>
+          <CardTitle className="text-base">{t("admin.tags.allTags")}</CardTitle>
         </CardHeader>
         <CardContent>
           {isLoading ? (
-            <p className="text-sm text-muted-foreground">Loading...</p>
+            <p className="text-sm text-muted-foreground">{t("admin.common.loading")}</p>
           ) : tags?.length ? (
             <div className="flex flex-wrap gap-2">
-              {tags.map((t) => (
+              {tags.map((tag) => (
                 <span
-                  key={t.id}
+                  key={tag.id}
                   className="flex items-center gap-1 rounded-full border bg-background py-1 pr-1 pl-3 text-sm"
                 >
                   <Hash className="size-3 text-muted-foreground" />
-                  {t.name}
+                  {tag.name}
                   <span className="text-xs text-muted-foreground">
-                    {t.language} · {t.articleCount}
+                    {tag.language} · {tag.articleCount}
                   </span>
                   <button
-                    onClick={() => remove(t.id, t.name)}
+                    onClick={() => remove(tag.id, tag.name)}
                     className="ml-1 flex size-5 items-center justify-center rounded-full hover:bg-destructive/10"
                   >
                     <Trash2 className="size-3 text-destructive" />
@@ -108,7 +110,7 @@ export function AdminTagsPage() {
               ))}
             </div>
           ) : (
-            <p className="text-sm text-muted-foreground">No tags yet.</p>
+            <p className="text-sm text-muted-foreground">{t("admin.tags.empty")}</p>
           )}
         </CardContent>
       </Card>
