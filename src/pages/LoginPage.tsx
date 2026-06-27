@@ -63,7 +63,7 @@ export function LoginPage() {
           <img
             src={logo}
             alt={t("brand")}
-            className="mx-auto mb-2 size-12 rounded-lg object-contain"
+            className="mx-auto mb-2 size-16 rounded-lg object-contain"
           />
           <CardTitle className="text-2xl">{t("nav.signIn")}</CardTitle>
           <CardDescription>{t("auth.welcomeBack")}</CardDescription>
