@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# 內部規劃文件(不公開)
+docs/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
