@@ -64,5 +64,44 @@
   },
   "common": {
     "noArticles": "No articles found."
+  },
+  "article": {
+    "notFound": "Article not found",
+    "backHome": "Back home",
+    "views": "{{count}} views",
+    "likes_one": "{{count}} Like",
+    "likes_other": "{{count}} Likes",
+    "likeError": "Could not update like"
+  },
+  "search": {
+    "title": "Search results",
+    "showingFor": "Showing results for",
+    "countFound": "— {{count}} found",
+    "enterTerm": "Enter a search term.",
+    "noMatch": "No articles match your search."
+  },
+  "tag": {
+    "noArticles": "No articles with this tag yet."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you're looking for doesn't exist.",
+    "backHome": "Back home"
+  },
+  "auth": {
+    "welcomeBack": "Welcome back to Sport Insight",
+    "email": "Email",
+    "password": "Password",
+    "signingIn": "Signing in...",
+    "noAccount": "Don't have an account?",
+    "welcomeToast": "Welcome back!",
+    "loginFailed": "Login failed",
+    "createAccount": "Create account",
+    "joinCommunity": "Join the Sport Insight community",
+    "displayName": "Display name",
+    "creating": "Creating...",
+    "alreadyHaveAccount": "Already have an account?",
+    "accountCreated": "Account created!",
+    "registrationFailed": "Registration failed"
   }
 }

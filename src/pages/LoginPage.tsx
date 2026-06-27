@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { toast } from "sonner"
 import { Activity } from "lucide-react"
+import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -22,6 +23,7 @@ type FormValues = z.infer<typeof schema>
 export function LoginPage() {
   const navigate = useNavigate()
   const location = useLocation()
+  const { t } = useTranslation()
   const setAuth = useAuth((s) => s.setAuth)
   const [loading, setLoading] = useState(false)
   const from = (location.state as { from?: string })?.from ?? "/"
@@ -37,10 +39,10 @@ export function LoginPage() {
     try {
       const res = await api.post<AuthResponse>("/auth/login", values)
       setAuth(res.data)
-      toast.success("Welcome back!")
+      toast.success(t("auth.welcomeToast"))
       navigate(from, { replace: true })
     } catch (err) {
-      toast.error(apiErrorMessage(err, "Login failed"))
+      toast.error(apiErrorMessage(err, t("auth.loginFailed")))
     } finally {
       setLoading(false)
     }
@@ -53,31 +55,31 @@ export function LoginPage() {
           <span className="mx-auto mb-2 flex size-10 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <Activity className="size-6" />
           </span>
-          <CardTitle className="text-2xl">Sign in</CardTitle>
-          <CardDescription>Welcome back to Sport Insight</CardDescription>
+          <CardTitle className="text-2xl">{t("nav.signIn")}</CardTitle>
+          <CardDescription>{t("auth.welcomeBack")}</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">{t("auth.email")}</Label>
               <Input id="email" type="email" {...register("email")} />
               {errors.email && <p className="text-sm text-destructive">{errors.email.message}</p>}
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password">{t("auth.password")}</Label>
               <Input id="password" type="password" {...register("password")} />
               {errors.password && (
                 <p className="text-sm text-destructive">{errors.password.message}</p>
               )}
             </div>
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? "Signing in..." : "Sign in"}
+              {loading ? t("auth.signingIn") : t("nav.signIn")}
             </Button>
           </form>
           <p className="mt-4 text-center text-sm text-muted-foreground">
-            Don't have an account?{" "}
+            {t("auth.noAccount")}{" "}
             <Link to="/register" className="text-primary hover:underline">
-              Register
+              {t("footer.register")}
             </Link>
           </p>
         </CardContent>

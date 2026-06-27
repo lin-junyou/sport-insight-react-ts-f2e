@@ -1,10 +1,12 @@
 import { useSearchParams } from "react-router-dom"
+import { useTranslation } from "react-i18next"
 import { ArticleGrid } from "@/components/ArticleGrid"
 import { SimplePagination } from "@/components/SimplePagination"
 import { useArticles } from "@/lib/queries"
 
 export function SearchPage() {
   const [params, setParams] = useSearchParams()
+  const { t } = useTranslation()
   const q = params.get("q") ?? ""
   const page = Number(params.get("page") ?? "1")
 
@@ -18,22 +20,22 @@ export function SearchPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
-      <h1 className="mb-2 text-2xl font-bold">Search results</h1>
+      <h1 className="mb-2 text-2xl font-bold">{t("search.title")}</h1>
       <p className="mb-8 text-muted-foreground">
         {q ? (
           <>
-            Showing results for <span className="font-medium text-foreground">"{q}"</span>
-            {data ? ` — ${data.totalCount} found` : ""}
+            {t("search.showingFor")} <span className="font-medium text-foreground">"{q}"</span>
+            {data ? ` ${t("search.countFound", { count: data.totalCount })}` : ""}
           </>
         ) : (
-          "Enter a search term."
+          t("search.enterTerm")
         )}
       </p>
 
       <ArticleGrid
         articles={data?.items}
         isLoading={isLoading}
-        emptyMessage="No articles match your search."
+        emptyMessage={t("search.noMatch")}
       />
       {data && (
         <SimplePagination page={data.page} totalPages={data.totalPages} onPageChange={setPage} />

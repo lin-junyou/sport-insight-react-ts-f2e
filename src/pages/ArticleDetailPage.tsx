@@ -2,6 +2,7 @@ import { Link, useNavigate, useParams } from "react-router-dom"
 import { Calendar, Eye, Hash, Heart } from "lucide-react"
 import { format } from "date-fns"
 import { toast } from "sonner"
+import { useTranslation } from "react-i18next"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -14,6 +15,7 @@ import { useAuth } from "@/store/auth"
 export function ArticleDetailPage() {
   const { slug = "" } = useParams()
   const navigate = useNavigate()
+  const { t } = useTranslation()
   const accessToken = useAuth((s) => s.accessToken)
   const { data: article, isLoading, isError } = useArticle(slug)
   const toggleLike = useToggleLike(article?.id ?? "", slug)
@@ -26,7 +28,7 @@ export function ArticleDetailPage() {
     try {
       await toggleLike.mutateAsync()
     } catch {
-      toast.error("Could not update like")
+      toast.error(t("article.likeError"))
     }
   }
 
@@ -44,9 +46,9 @@ export function ArticleDetailPage() {
   if (isError || !article) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-20 text-center">
-        <h1 className="text-2xl font-semibold">Article not found</h1>
+        <h1 className="text-2xl font-semibold">{t("article.notFound")}</h1>
         <Button asChild className="mt-4">
-          <Link to="/">Back home</Link>
+          <Link to="/">{t("article.backHome")}</Link>
         </Button>
       </div>
     )
@@ -69,7 +71,7 @@ export function ArticleDetailPage() {
           </span>
         )}
         <span className="flex items-center gap-1">
-          <Eye className="size-4" /> {article.viewCount} views
+          <Eye className="size-4" /> {t("article.views", { count: article.viewCount })}
         </span>
       </div>
 
@@ -87,11 +89,11 @@ export function ArticleDetailPage() {
 
       {article.tags.length > 0 && (
         <div className="mt-8 flex flex-wrap gap-2">
-          {article.tags.map((t) => (
-            <Link key={t.id} to={`/tags/${t.slug}`}>
+          {article.tags.map((tag) => (
+            <Link key={tag.id} to={`/tags/${tag.slug}`}>
               <Badge variant="outline" className="gap-1 hover:bg-accent">
                 <Hash className="size-3" />
-                {t.name}
+                {tag.name}
               </Badge>
             </Link>
           ))}
@@ -105,7 +107,7 @@ export function ArticleDetailPage() {
           disabled={toggleLike.isPending}
         >
           <Heart className={cn("mr-2 size-4", article.likedByCurrentUser && "fill-current")} />
-          {article.likeCount} {article.likeCount === 1 ? "Like" : "Likes"}
+          {t("article.likes", { count: article.likeCount })}
         </Button>
       </div>
 

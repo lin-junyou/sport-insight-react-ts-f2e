@@ -64,5 +64,44 @@
   },
   "common": {
     "noArticles": "找不到文章。"
+  },
+  "article": {
+    "notFound": "找不到文章",
+    "backHome": "回首頁",
+    "views": "{{count}} 次瀏覽",
+    "likes_one": "{{count}} 個讚",
+    "likes_other": "{{count}} 個讚",
+    "likeError": "無法更新按讚狀態"
+  },
+  "search": {
+    "title": "搜尋結果",
+    "showingFor": "搜尋結果：",
+    "countFound": "— 共 {{count}} 篇",
+    "enterTerm": "請輸入搜尋關鍵字。",
+    "noMatch": "找不到符合搜尋條件的文章。"
+  },
+  "tag": {
+    "noArticles": "此標籤目前尚無文章。"
+  },
+  "notFound": {
+    "title": "找不到頁面",
+    "description": "您所尋找的頁面不存在。",
+    "backHome": "回首頁"
+  },
+  "auth": {
+    "welcomeBack": "歡迎回到 Sport Insight",
+    "email": "電子郵件",
+    "password": "密碼",
+    "signingIn": "登入中...",
+    "noAccount": "還沒有帳號？",
+    "welcomeToast": "歡迎回來！",
+    "loginFailed": "登入失敗",
+    "createAccount": "建立帳號",
+    "joinCommunity": "加入 Sport Insight 社群",
+    "displayName": "顯示名稱",
+    "creating": "建立中...",
+    "alreadyHaveAccount": "已有帳號？",
+    "accountCreated": "帳號已建立！",
+    "registrationFailed": "註冊失敗"
   }
 }
