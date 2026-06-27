@@ -8,22 +8,22 @@ import { useArticles } from "@/lib/queries"
 import { useCategories } from "@/lib/queries"
 import type { ArticleSort } from "@/lib/types"
 
-const sortOptions: { value: ArticleSort; label: string }[] = [
-  { value: "Latest", label: "Latest" },
-  { value: "Updated", label: "Recently updated" },
-  { value: "MostCommented", label: "Most commented" },
-  { value: "MostViewed", label: "Most viewed" },
-]
-
 export function HomePage() {
   const [params, setParams] = useSearchParams()
   const category = params.get("category") ?? undefined
   const sort = (params.get("sort") as ArticleSort) ?? "Latest"
   const page = Number(params.get("page") ?? "1")
 
-  const { i18n } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { data: categories } = useCategories(i18n.language)
   const activeCategory = categories?.find((c) => c.slug === category)
+
+  const sortOptions: { value: ArticleSort; label: string }[] = [
+    { value: "Latest", label: t("home.sort.latest") },
+    { value: "Updated", label: t("home.sort.updated") },
+    { value: "MostCommented", label: t("home.sort.mostCommented") },
+    { value: "MostViewed", label: t("home.sort.mostViewed") },
+  ]
 
   const { data, isLoading } = useArticles({
     page,
@@ -45,11 +45,10 @@ export function HomePage() {
     <div className="mx-auto max-w-6xl px-4 py-8">
       <section className="mb-8 rounded-2xl bg-gradient-to-br from-primary/10 via-primary/5 to-transparent p-8">
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          {activeCategory ? activeCategory.name : "Sport Insight"}
+          {activeCategory ? activeCategory.name : t("home.heroTitle")}
         </h1>
         <p className="mt-2 max-w-2xl text-muted-foreground">
-          {activeCategory?.description ??
-            "Evidence-based articles on training science, nutrition, wearable tech, and athlete performance."}
+          {activeCategory?.description ?? t("home.heroDescription")}
         </p>
       </section>
 

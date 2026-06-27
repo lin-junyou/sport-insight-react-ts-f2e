@@ -2,6 +2,7 @@ import { useState } from "react"
 import { Link } from "react-router-dom"
 import { formatDistanceToNow } from "date-fns"
 import { toast } from "sonner"
+import { useTranslation } from "react-i18next"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
@@ -37,6 +38,7 @@ function CommentItem({ comment }: { comment: Comment }) {
 }
 
 export function CommentSection({ articleId }: { articleId: string }) {
+  const { t } = useTranslation()
   const { data: comments, isLoading } = useComments(articleId)
   const addComment = useAddComment(articleId)
   const accessToken = useAuth((s) => s.accessToken)
@@ -47,16 +49,16 @@ export function CommentSection({ articleId }: { articleId: string }) {
     try {
       await addComment.mutateAsync({ content })
       setContent("")
-      toast.success("Comment posted")
+      toast.success(t("comments.success"))
     } catch (err) {
-      toast.error(apiErrorMessage(err, "Could not post comment"))
+      toast.error(apiErrorMessage(err, t("comments.error")))
     }
   }
 
   return (
     <section className="mt-12">
       <h2 className="mb-4 text-xl font-semibold">
-        Comments {comments ? `(${comments.length})` : ""}
+        {comments ? t("comments.titleWithCount", { count: comments.length }) : t("comments.title")}
       </h2>
 
       {accessToken ? (
@@ -64,24 +66,24 @@ export function CommentSection({ articleId }: { articleId: string }) {
           <Textarea
             value={content}
             onChange={(e) => setContent(e.target.value)}
-            placeholder="Share your thoughts..."
+            placeholder={t("comments.placeholder")}
             rows={3}
           />
           <Button onClick={submit} disabled={addComment.isPending || !content.trim()}>
-            {addComment.isPending ? "Posting..." : "Post comment"}
+            {addComment.isPending ? t("comments.posting") : t("comments.postButton")}
           </Button>
         </div>
       ) : (
         <p className="mb-8 rounded-lg border bg-muted/40 p-4 text-sm text-muted-foreground">
           <Link to="/login" className="text-primary hover:underline">
-            Sign in
+            {t("nav.signIn")}
           </Link>{" "}
-          to join the conversation.
+          {t("comments.joinConversation")}
         </p>
       )}
 
       {isLoading ? (
-        <p className="text-sm text-muted-foreground">Loading comments...</p>
+        <p className="text-sm text-muted-foreground">{t("comments.loading")}</p>
       ) : comments?.length ? (
         <div className="space-y-6">
           {comments.map((c) => (
@@ -89,7 +91,7 @@ export function CommentSection({ articleId }: { articleId: string }) {
           ))}
         </div>
       ) : (
-        <p className="text-sm text-muted-foreground">Be the first to comment.</p>
+        <p className="text-sm text-muted-foreground">{t("comments.empty")}</p>
       )}
     </section>
   )

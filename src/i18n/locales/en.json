@@ -18,15 +18,51 @@
     "searchFor": "Search \"{{query}}\""
   },
   "footer": {
-    "tagline": "Evidence-based content on sports science, training, wearable tech, and athlete performance.",
+    "tagline": "Insights into Sports Technology.",
     "explore": "Explore",
     "resources": "Resources",
     "subscribe": "Subscribe",
     "register": "Register",
     "rss": "RSS",
-    "builtWith": "© {{year}} Sport Insight. Built with .NET & React."
+    "builtWith": "© {{year}} Sport Insight. Built with LJY."
   },
   "language": {
     "label": "Language"
+  },
+  "sidebar": {
+    "categories": "Categories",
+    "popularTags": "Popular tags",
+    "allArticles": "All articles",
+    "noTags": "No tags yet."
+  },
+  "pagination": {
+    "prev": "Prev",
+    "next": "Next",
+    "pageOf": "Page {{page}} of {{totalPages}}"
+  },
+  "comments": {
+    "title": "Comments",
+    "titleWithCount": "Comments ({{count}})",
+    "placeholder": "Share your thoughts...",
+    "posting": "Posting...",
+    "postButton": "Post comment",
+    "joinConversation": "to join the conversation.",
+    "loading": "Loading comments...",
+    "empty": "Be the first to comment.",
+    "success": "Comment posted",
+    "error": "Could not post comment"
+  },
+  "home": {
+    "heroTitle": "Sport Insight",
+    "heroDescription": "Evidence-based articles on training science, nutrition, wearable tech, and athlete performance.",
+    "sort": {
+      "latest": "Latest",
+      "updated": "Recently updated",
+      "mostCommented": "Most commented",
+      "mostViewed": "Most viewed"
+    }
+  },
+  "common": {
+    "noArticles": "No articles found."
   }
 }

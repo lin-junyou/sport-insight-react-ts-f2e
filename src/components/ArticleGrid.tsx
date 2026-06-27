@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next"
 import { ArticleCard } from "@/components/ArticleCard"
 import { Skeleton } from "@/components/ui/skeleton"
 import type { ArticleListItem } from "@/lib/types"
@@ -8,7 +9,9 @@ interface Props {
   emptyMessage?: string
 }
 
-export function ArticleGrid({ articles, isLoading, emptyMessage = "No articles found." }: Props) {
+export function ArticleGrid({ articles, isLoading, emptyMessage }: Props) {
+  const { t } = useTranslation()
+
   if (isLoading) {
     return (
       <div className="grid gap-6 sm:grid-cols-2">
@@ -27,7 +30,7 @@ export function ArticleGrid({ articles, isLoading, emptyMessage = "No articles f
   if (!articles?.length) {
     return (
       <div className="rounded-xl border border-dashed py-16 text-center text-muted-foreground">
-        {emptyMessage}
+        {emptyMessage ?? t("common.noArticles")}
       </div>
     )
   }

@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge"
 import { useCategories, usePopularTags } from "@/lib/queries"
 
 export function SiteSidebar({ activeCategory }: { activeCategory?: string }) {
-  const { i18n } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { data: categories } = useCategories(i18n.language)
   const { data: tags } = usePopularTags(20)
 
@@ -14,7 +14,7 @@ export function SiteSidebar({ activeCategory }: { activeCategory?: string }) {
     <aside className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Categories</CardTitle>
+          <CardTitle className="text-base">{t("sidebar.categories")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-1">
           <Link
@@ -23,7 +23,7 @@ export function SiteSidebar({ activeCategory }: { activeCategory?: string }) {
               !activeCategory ? "bg-accent font-medium" : "text-muted-foreground"
             }`}
           >
-            All articles
+            {t("sidebar.allArticles")}
           </Link>
           {categories?.map((c) => (
             <Link
@@ -42,20 +42,20 @@ export function SiteSidebar({ activeCategory }: { activeCategory?: string }) {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Popular tags</CardTitle>
+          <CardTitle className="text-base">{t("sidebar.popularTags")}</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-wrap gap-2">
           {tags?.length ? (
-            tags.map((t) => (
-              <Link key={t.id} to={`/tags/${t.slug}`}>
+            tags.map((tag) => (
+              <Link key={tag.id} to={`/tags/${tag.slug}`}>
                 <Badge variant="outline" className="gap-1 hover:bg-accent">
                   <Hash className="size-3" />
-                  {t.name}
+                  {tag.name}
                 </Badge>
               </Link>
             ))
           ) : (
-            <p className="text-sm text-muted-foreground">No tags yet.</p>
+            <p className="text-sm text-muted-foreground">{t("sidebar.noTags")}</p>
           )}
         </CardContent>
       </Card>
