@@ -29,3 +29,6 @@ docs/
 
 # SDD 進度暫存
 .superpowers/
+
+# Playwright MCP 暫存
+.playwright-mcp/
