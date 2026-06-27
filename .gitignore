@@ -26,3 +26,6 @@ docs/
 *.njsproj
 *.sln
 *.sw?
+
+# SDD 進度暫存
+.superpowers/
