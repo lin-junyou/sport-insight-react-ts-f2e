@@ -39,7 +39,7 @@ export function Footer() {
             <h3 className="mb-3 text-sm font-semibold">{col.heading}</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
               {col.links.map((l) => (
-                <li key={l.to + l.label}>
+                <li key={l.to}>
                   <Link to={l.to} className="transition-colors hover:text-foreground">
                     {l.label}
                   </Link>

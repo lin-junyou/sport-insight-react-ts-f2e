@@ -57,10 +57,11 @@ export function useArticle(slug: string) {
   })
 }
 
-export function useCategories() {
+export function useCategories(enabled = true) {
   return useQuery({
     queryKey: ["categories"],
     queryFn: async () => (await api.get<Category[]>("/categories")).data,
+    enabled,
   })
 }
 

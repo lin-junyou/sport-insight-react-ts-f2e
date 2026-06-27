@@ -30,9 +30,16 @@ function Item({ children, onSelect }: { children: ReactNode; onSelect: () => voi
 
 export function CommandPaletteProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false)
+  const [hasOpened, setHasOpened] = useState(false)
   const [query, setQuery] = useState("")
   const navigate = useNavigate()
-  const { data: categories } = useCategories()
+  // Only fetch categories once the palette has been opened (it's the sole
+  // consumer on pages without a sidebar); the shared query key keeps it cached.
+  const { data: categories } = useCategories(hasOpened)
+
+  useEffect(() => {
+    if (open) setHasOpened(true)
+  }, [open])
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
