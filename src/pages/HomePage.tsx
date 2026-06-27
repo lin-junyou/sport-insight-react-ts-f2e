@@ -6,6 +6,7 @@ import { SiteSidebar } from "@/components/SiteSidebar"
 import { SimplePagination } from "@/components/SimplePagination"
 import { useArticles } from "@/lib/queries"
 import { useCategories } from "@/lib/queries"
+import heroSi from "@/assets/hero-si.png"
 import type { ArticleSort } from "@/lib/types"
 
 export function HomePage() {
@@ -43,14 +44,18 @@ export function HomePage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <section className="mb-8 rounded-2xl bg-gradient-to-br from-primary/10 via-primary/5 to-transparent p-8">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          {activeCategory ? activeCategory.name : t("home.heroTitle")}
-        </h1>
-        <p className="mt-2 max-w-2xl text-muted-foreground">
-          {activeCategory?.description ?? t("home.heroDescription")}
-        </p>
-      </section>
+      {activeCategory ? (
+        <section className="mb-8 rounded-2xl bg-gradient-to-br from-primary/10 via-primary/5 to-transparent p-8">
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{activeCategory.name}</h1>
+          <p className="mt-2 max-w-2xl text-muted-foreground">
+            {activeCategory.description ?? t("home.heroDescription")}
+          </p>
+        </section>
+      ) : (
+        <section className="mb-8">
+          <img src={heroSi} alt={t("home.heroTitle")} className="w-full rounded-2xl" />
+        </section>
+      )}
 
       <div className="grid gap-8 lg:grid-cols-[1fr_280px]">
         <div className="min-w-0">
