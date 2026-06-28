@@ -13,8 +13,9 @@
 //   PRERENDER_API_URL    API base used at build time (default http://localhost:5080/api).
 
 import { readFile, writeFile, mkdir } from "node:fs/promises"
-import { join } from "node:path"
+import { join, resolve, sep } from "node:path"
 import { marked } from "marked"
+import sanitizeHtml from "sanitize-html"
 
 const DIST = "dist"
 const SITE_URL = (process.env.VITE_SITE_URL || "https://sportinsight.example").replace(/\/$/, "")
@@ -73,7 +74,12 @@ function buildPage(template, page) {
     `<meta name="twitter:image" content="${esc(image || OG_DEFAULT)}" />`,
     publishedTime ? `<meta property="article:published_time" content="${esc(publishedTime)}" />` : "",
     modifiedTime ? `<meta property="article:modified_time" content="${esc(modifiedTime)}" />` : "",
-    jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : "",
+    jsonLd
+      ? `<script type="application/ld+json">${JSON.stringify(jsonLd)
+          .replace(/</g, "\\u003c")
+          .replace(/>/g, "\\u003e")
+          .replace(/&/g, "\\u0026")}</script>`
+      : "",
   ]
     .filter(Boolean)
     .join("\n    ")
@@ -86,8 +92,28 @@ function buildPage(template, page) {
     .replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`)
 }
 
+// Sanitize author markdown → HTML (marked passes raw HTML through by default).
+function renderContent(md) {
+  return sanitizeHtml(marked.parse(md || ""), {
+    allowedTags: sanitizeHtml.defaults.allowedTags.concat([
+      "img",
+      "figure",
+      "figcaption",
+      "h1",
+      "h2",
+    ]),
+    allowedAttributes: { ...sanitizeHtml.defaults.allowedAttributes, img: ["src", "alt"] },
+  })
+}
+
 async function emit(routePath, html) {
   const dir = routePath === "/" ? DIST : join(DIST, routePath)
+  // Guard against a malicious/odd slug escaping the output dir (path traversal).
+  const root = resolve(DIST)
+  const target = resolve(dir)
+  if (target !== root && !target.startsWith(root + sep)) {
+    throw new Error(`Refusing to write outside dist: ${routePath}`)
+  }
   await mkdir(dir, { recursive: true })
   await writeFile(join(dir, "index.html"), html)
 }
@@ -114,7 +140,7 @@ async function run() {
   for (const a of articles) {
     const canonical = `${SITE_URL}/articles/${a.slug}`
     const image = absUrl(a.coverImageUrl) || undefined
-    const contentHtml = marked.parse(a.contentMarkdown || "")
+    const contentHtml = renderContent(a.contentMarkdown)
     const bodyHtml = `<article><h1>${esc(a.title)}</h1><p>${esc(a.summary)}</p>${contentHtml}</article>`
     const jsonLd = {
       "@context": "https://schema.org",
