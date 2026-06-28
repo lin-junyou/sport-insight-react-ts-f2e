@@ -49,7 +49,7 @@ export function FeaturedCarousel({ articles }: { articles: ArticleListItem[] }) 
               to={`/articles/${a.slug}`}
               className="group relative block min-w-0 flex-[0_0_100%]"
             >
-              <div className="aspect-video w-full bg-muted">
+              <div className="h-64 w-full bg-muted sm:h-80 lg:h-[420px]">
                 <img
                   src={a.coverImageUrl || defaultImg}
                   alt={a.title}

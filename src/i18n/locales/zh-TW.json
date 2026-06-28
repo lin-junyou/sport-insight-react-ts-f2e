@@ -1,5 +1,5 @@
 {
-  "brand": "運動科技觀點",
+  "brand": "運動科技觀測站",
   "nav": {
     "home": "首頁",
     "articles": "文章",
@@ -18,13 +18,13 @@
     "searchFor": "搜尋「{{query}}」"
   },
   "footer": {
-    "tagline": "從 AI、數據分析、穿戴裝置到訓練科技，分享運動表現背後的科技觀點。",
+    "tagline": "分享 AI、數據分析、穿戴裝置、運動科學與訓練科技的觀點與應用。",
     "explore": "探索",
     "resources": "資源",
     "subscribe": "訂閱",
     "register": "註冊",
     "rss": "RSS",
-    "builtWith": "© {{year}} Sport Insight 運動科技觀點. 由 LJY 建置。"
+    "builtWith": "© {{year}} Sport Insight 運動科技觀測站. 由 LJY 建置。"
   },
   "language": {
     "label": "語言"
@@ -58,7 +58,7 @@
   },
   "home": {
     "heroTitle": "Sport Insight",
-    "heroDescription": "以實證為基礎，涵蓋訓練科學、營養學、穿戴裝置與運動員表現的深度文章。",
+    "heroDescription": "分享 AI、數據分析、穿戴裝置、運動科學與訓練科技的觀點與應用。",
     "featured": { "readMore": "閱讀文章", "prev": "上一張", "next": "下一張" },
     "sort": {
       "latest": "最新",

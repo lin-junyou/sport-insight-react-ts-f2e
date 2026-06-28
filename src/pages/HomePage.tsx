@@ -63,7 +63,11 @@ export function HomePage() {
           {featured && featured.length > 0 ? (
             <FeaturedCarousel articles={featured} />
           ) : (
-            <img src={defaultImg} alt={t("home.heroTitle")} className="w-full rounded-2xl" />
+            <img
+              src={defaultImg}
+              alt={t("home.heroTitle")}
+              className="h-64 w-full rounded-2xl object-cover sm:h-80 lg:h-[420px]"
+            />
           )}
         </section>
       )}
