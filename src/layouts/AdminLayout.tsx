@@ -32,6 +32,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { ThemeToggle } from "@/components/ThemeToggle"
+import { LanguageSwitcher } from "@/components/LanguageSwitcher"
 import { useAuth } from "@/store/auth"
 import type { UserDto } from "@/lib/types"
 
@@ -155,6 +156,7 @@ export function AdminLayout() {
           </div>
 
           <div className="flex items-center gap-1">
+            <LanguageSwitcher />
             <ThemeToggle />
             <DropdownMenu>
               <DropdownMenuTrigger asChild>

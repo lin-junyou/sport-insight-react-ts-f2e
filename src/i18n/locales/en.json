@@ -167,7 +167,10 @@
       "drafts": "Drafts",
       "empty": "No articles found.",
       "deleteConfirm": "Delete \"{{title}}\"? This cannot be undone.",
-      "deleted": "Article deleted"
+      "deleted": "Article deleted",
+      "featured": "Featured",
+      "featuredOn": "Added to the home carousel",
+      "featuredOff": "Removed from the home carousel"
     },
     "comments": {
       "pending": "Pending",

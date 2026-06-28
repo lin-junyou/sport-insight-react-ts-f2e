@@ -214,6 +214,19 @@ export function useDeleteArticle() {
   })
 }
 
+// Lightweight featured toggle for the admin list — flips only the IsFeatured flag.
+export function useSetArticleFeatured() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async ({ id, isFeatured }: { id: string; isFeatured: boolean }) =>
+      api.patch(`/admin/articles/${id}/featured`, { isFeatured }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["admin", "articles"] })
+      qc.invalidateQueries({ queryKey: ["articles", "featured"] })
+    },
+  })
+}
+
 // ---------- Admin: categories ----------
 export function useCreateCategory() {
   const qc = useQueryClient()

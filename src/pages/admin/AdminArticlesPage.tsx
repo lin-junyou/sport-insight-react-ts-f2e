@@ -1,9 +1,10 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
-import { Pencil, Plus, Trash2 } from "lucide-react"
+import { Pencil, Plus, Star, Trash2 } from "lucide-react"
 import { format } from "date-fns"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
+import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import {
@@ -17,8 +18,8 @@ import {
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { SimplePagination } from "@/components/SimplePagination"
 import { apiErrorMessage } from "@/lib/api"
-import { useAdminArticles, useDeleteArticle } from "@/lib/queries"
-import type { ArticleStatus } from "@/lib/types"
+import { useAdminArticles, useDeleteArticle, useSetArticleFeatured } from "@/lib/queries"
+import type { ArticleListItem, ArticleStatus } from "@/lib/types"
 
 export function AdminArticlesPage() {
   const { t } = useTranslation()
@@ -27,6 +28,16 @@ export function AdminArticlesPage() {
   const status = statusFilter === "all" ? undefined : (statusFilter as ArticleStatus)
   const { data, isLoading } = useAdminArticles({ page, pageSize: 10, status })
   const deleteArticle = useDeleteArticle()
+  const setFeatured = useSetArticleFeatured()
+
+  const onToggleFeatured = async (a: ArticleListItem) => {
+    try {
+      await setFeatured.mutateAsync({ id: a.id, isFeatured: !a.isFeatured })
+      toast.success(a.isFeatured ? t("admin.articles.featuredOff") : t("admin.articles.featuredOn"))
+    } catch (err) {
+      toast.error(apiErrorMessage(err))
+    }
+  }
 
   const onDelete = async (id: string, title: string) => {
     if (!confirm(t("admin.articles.deleteConfirm", { title }))) return
@@ -67,6 +78,7 @@ export function AdminArticlesPage() {
         <Table>
           <TableHeader>
             <TableRow>
+              <TableHead className="w-12 text-center">{t("admin.articles.featured")}</TableHead>
               <TableHead>{t("admin.common.title")}</TableHead>
               <TableHead>{t("admin.common.category")}</TableHead>
               <TableHead>{t("admin.common.status")}</TableHead>
@@ -78,13 +90,30 @@ export function AdminArticlesPage() {
           <TableBody>
             {isLoading ? (
               <TableRow>
-                <TableCell colSpan={6} className="py-10 text-center text-muted-foreground">
+                <TableCell colSpan={7} className="py-10 text-center text-muted-foreground">
                   {t("admin.common.loading")}
                 </TableCell>
               </TableRow>
             ) : data?.items.length ? (
               data.items.map((a) => (
                 <TableRow key={a.id}>
+                  <TableCell className="text-center">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label={t("admin.articles.featured")}
+                      aria-pressed={a.isFeatured}
+                      disabled={setFeatured.isPending}
+                      onClick={() => onToggleFeatured(a)}
+                    >
+                      <Star
+                        className={cn(
+                          "size-4",
+                          a.isFeatured ? "fill-yellow-400 text-yellow-400" : "text-muted-foreground"
+                        )}
+                      />
+                    </Button>
+                  </TableCell>
                   <TableCell className="font-medium">{a.title}</TableCell>
                   <TableCell className="text-muted-foreground">{a.categoryName}</TableCell>
                   <TableCell>
@@ -112,7 +141,7 @@ export function AdminArticlesPage() {
               ))
             ) : (
               <TableRow>
-                <TableCell colSpan={6} className="py-10 text-center text-muted-foreground">
+                <TableCell colSpan={7} className="py-10 text-center text-muted-foreground">
                   {t("admin.articles.empty")}
                 </TableCell>
               </TableRow>
