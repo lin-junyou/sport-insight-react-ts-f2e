@@ -115,6 +115,7 @@ export function ArticleEditorPage() {
       status: (publish ? "Published" : statusValue) as ArticleStatus,
       language,
       translationOfArticleId: translationOf || null,
+      isFeatured: false,
     }
 
     try {

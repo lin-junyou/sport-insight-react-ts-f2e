@@ -4,9 +4,9 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ArticleGrid } from "@/components/ArticleGrid"
 import { SiteSidebar } from "@/components/SiteSidebar"
 import { SimplePagination } from "@/components/SimplePagination"
-import { useArticles } from "@/lib/queries"
-import { useCategories } from "@/lib/queries"
-import heroSi from "@/assets/hero-si.png"
+import { useArticles, useFeaturedArticles, useCategories } from "@/lib/queries"
+import { FeaturedCarousel } from "@/components/FeaturedCarousel"
+import defaultImg from "@/assets/default.png"
 import { useSeo } from "@/lib/seo"
 import type { ArticleSort } from "@/lib/types"
 
@@ -30,6 +30,8 @@ export function HomePage() {
     { value: "MostCommented", label: t("home.sort.mostCommented") },
     { value: "MostViewed", label: t("home.sort.mostViewed") },
   ]
+
+  const { data: featured } = useFeaturedArticles(5)
 
   const { data, isLoading } = useArticles({
     page,
@@ -58,7 +60,11 @@ export function HomePage() {
         </section>
       ) : (
         <section className="mb-8">
-          <img src={heroSi} alt={t("home.heroTitle")} className="w-full rounded-2xl" />
+          {featured && featured.length > 0 ? (
+            <FeaturedCarousel articles={featured} />
+          ) : (
+            <img src={defaultImg} alt={t("home.heroTitle")} className="w-full rounded-2xl" />
+          )}
         </section>
       )}
 

@@ -22,7 +22,7 @@ const SITE_URL = (process.env.VITE_SITE_URL || "https://sportinsight.example").r
 const API_URL = (process.env.PRERENDER_API_URL || "http://localhost:5080/api").replace(/\/$/, "")
 const API_ORIGIN = new URL(API_URL).origin
 const BRAND = "Sport Insight"
-const OG_DEFAULT = `${SITE_URL}/og-default.png`
+const OG_DEFAULT = `${SITE_URL}/default.png`
 const ogLocale = (lang) => (lang === "zh-TW" ? "zh_TW" : "en_US")
 
 const esc = (s = "") =>
