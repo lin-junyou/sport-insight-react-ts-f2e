@@ -1,36 +1,21 @@
-import { Link, useNavigate, useParams } from "react-router-dom"
-import { Calendar, Eye, Hash, Heart } from "lucide-react"
+import { Link, useParams } from "react-router-dom"
+import { Calendar, Eye, Hash } from "lucide-react"
 import { format } from "date-fns"
-import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Markdown } from "@/components/Markdown"
 import { CommentSection } from "@/components/CommentSection"
-import { cn } from "@/lib/utils"
-import { useArticle, useToggleLike } from "@/lib/queries"
-import { useAuth } from "@/store/auth"
+import { LikeButton } from "@/components/LikeButton"
+import { useSeo } from "@/lib/seo"
+import { useArticle } from "@/lib/queries"
 
 export function ArticleDetailPage() {
   const { slug = "" } = useParams()
-  const navigate = useNavigate()
   const { t } = useTranslation()
-  const accessToken = useAuth((s) => s.accessToken)
   const { data: article, isLoading, isError } = useArticle(slug)
-  const toggleLike = useToggleLike(article?.id ?? "", slug)
-
-  const onLike = async () => {
-    if (!accessToken) {
-      navigate("/login")
-      return
-    }
-    try {
-      await toggleLike.mutateAsync()
-    } catch {
-      toast.error(t("article.likeError"))
-    }
-  }
+  useSeo({ title: article?.title, description: article?.summary })
 
   if (isLoading) {
     return (
@@ -101,14 +86,7 @@ export function ArticleDetailPage() {
       )}
 
       <div className="mt-8 flex items-center gap-4 border-y py-4">
-        <Button
-          variant={article.likedByCurrentUser ? "default" : "outline"}
-          onClick={onLike}
-          disabled={toggleLike.isPending}
-        >
-          <Heart className={cn("mr-2 size-4", article.likedByCurrentUser && "fill-current")} />
-          {t("article.likes", { count: article.likeCount })}
-        </Button>
+        <LikeButton articleId={article.id} initialCount={article.likeCount} />
       </div>
 
       <CommentSection articleId={article.id} />

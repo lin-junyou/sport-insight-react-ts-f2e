@@ -142,6 +142,16 @@ export function useToggleLike(articleId: string, slug: string) {
   })
 }
 
+// Anonymous like — increments/decrements a public counter (no login). Caller tracks
+// its own liked state in localStorage; we don't invalidate the article query (that
+// endpoint tracks a view), so read the returned likeCount instead.
+export function useGuestLike(articleId: string) {
+  return useMutation({
+    mutationFn: async (liked: boolean) =>
+      (await api.post<LikeResult>(`/articles/${articleId}/like/guest`, { liked })).data,
+  })
+}
+
 // ---------- Admin: articles ----------
 export function useAdminArticles(params: ArticleQueryParams) {
   return useQuery({
