@@ -59,6 +59,7 @@
   "home": {
     "heroTitle": "Sport Insight",
     "heroDescription": "Evidence-based articles on training science, nutrition, wearable tech, and athlete performance.",
+    "featured": { "readMore": "Read article", "prev": "Previous slide", "next": "Next slide" },
     "sort": {
       "latest": "Latest",
       "updated": "Recently updated",

@@ -13,6 +13,21 @@ if (!global.ResizeObserver) {
   }
 }
 
+// embla-carousel uses IntersectionObserver; polyfill it for jsdom
+if (!global.IntersectionObserver) {
+  global.IntersectionObserver = class IntersectionObserver {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() {
+      return []
+    }
+    readonly root = null
+    readonly rootMargin = ""
+    readonly thresholds: ReadonlyArray<number> = []
+  } as unknown as typeof IntersectionObserver
+}
+
 // cmdk uses scrollIntoView on list items; polyfill it for jsdom
 if (!Element.prototype.scrollIntoView) {
   Element.prototype.scrollIntoView = () => {}
