@@ -21,6 +21,8 @@ const SITE_URL = (process.env.VITE_SITE_URL || "https://sportinsight.example").r
 const API_URL = (process.env.PRERENDER_API_URL || "http://localhost:5080/api").replace(/\/$/, "")
 const API_ORIGIN = new URL(API_URL).origin
 const BRAND = "Sport Insight"
+const OG_DEFAULT = `${SITE_URL}/og-default.png`
+const ogLocale = (lang) => (lang === "zh-TW" ? "zh_TW" : "en_US")
 
 const esc = (s = "") =>
   String(s)
@@ -63,11 +65,12 @@ function buildPage(template, page) {
     `<meta property="og:title" content="${esc(fullTitle)}" />`,
     `<meta property="og:description" content="${esc(description)}" />`,
     `<meta property="og:url" content="${esc(canonical)}" />`,
-    image ? `<meta property="og:image" content="${esc(image)}" />` : "",
-    `<meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}" />`,
+    `<meta property="og:locale" content="${esc(ogLocale(lang))}" />`,
+    `<meta property="og:image" content="${esc(image || OG_DEFAULT)}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(fullTitle)}" />`,
     `<meta name="twitter:description" content="${esc(description)}" />`,
-    image ? `<meta name="twitter:image" content="${esc(image)}" />` : "",
+    `<meta name="twitter:image" content="${esc(image || OG_DEFAULT)}" />`,
     publishedTime ? `<meta property="article:published_time" content="${esc(publishedTime)}" />` : "",
     modifiedTime ? `<meta property="article:modified_time" content="${esc(modifiedTime)}" />` : "",
     jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : "",
@@ -212,6 +215,35 @@ async function run() {
       .join("\n") +
     `\n</urlset>\n`
   await writeFile(join(DIST, "sitemap.xml"), sitemap)
+
+  // ---- rss.xml ----
+  const rssItems = articles
+    .slice(0, 50)
+    .map((a) => {
+      const link = `${SITE_URL}/articles/${a.slug}`
+      const date = new Date(a.publishedAt || a.createdAt).toUTCString()
+      return (
+        `    <item>\n` +
+        `      <title>${esc(a.title)}</title>\n` +
+        `      <link>${esc(link)}</link>\n` +
+        `      <guid isPermaLink="true">${esc(link)}</guid>\n` +
+        `      <description>${esc(a.summary)}</description>\n` +
+        `      <pubDate>${date}</pubDate>\n` +
+        `    </item>`
+      )
+    })
+    .join("\n")
+  const rss =
+    `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n` +
+    `  <channel>\n` +
+    `    <title>${esc(BRAND)}</title>\n` +
+    `    <link>${SITE_URL}/</link>\n` +
+    `    <description>${esc(homeDesc)}</description>\n` +
+    `    <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />\n` +
+    rssItems +
+    `\n  </channel>\n</rss>\n`
+  await writeFile(join(DIST, "rss.xml"), rss)
 
   // ---- llms.txt (GEO/AEO) ----
   const llms =
