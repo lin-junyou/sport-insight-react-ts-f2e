@@ -8,6 +8,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { supportedLanguages } from "@/i18n"
+import { startViewTransitionAsync } from "@/lib/viewTransition"
 
 export function LanguageSwitcher() {
   const { i18n, t } = useTranslation()
@@ -24,7 +25,7 @@ export function LanguageSwitcher() {
         {Object.entries(supportedLanguages).map(([code, label]) => (
           <DropdownMenuItem
             key={code}
-            onClick={() => i18n.changeLanguage(code)}
+            onClick={() => startViewTransitionAsync(() => i18n.changeLanguage(code))}
             className={current === code ? "font-medium text-foreground" : ""}
           >
             {label}

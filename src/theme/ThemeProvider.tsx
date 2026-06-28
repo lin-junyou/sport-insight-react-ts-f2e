@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react"
+import { withViewTransition } from "@/lib/viewTransition"
 
 type Theme = "light" | "dark"
 
@@ -26,8 +27,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const value: ThemeContextValue = {
     theme,
-    toggle: () => setThemeState((t) => (t === "dark" ? "light" : "dark")),
-    setTheme: setThemeState,
+    toggle: () => withViewTransition(() => setThemeState((t) => (t === "dark" ? "light" : "dark"))),
+    setTheme: (next) => withViewTransition(() => setThemeState(next)),
   }
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>

@@ -2,6 +2,7 @@ import { lazy, Suspense, type ComponentType } from "react"
 import { Routes, Route } from "react-router-dom"
 import { PublicLayout } from "@/layouts/PublicLayout"
 import { ProtectedRoute } from "@/components/ProtectedRoute"
+import { GlobalProgressBar } from "@/components/GlobalProgressBar"
 import { HomePage } from "@/pages/HomePage"
 
 // Code-split everything except the landing page + shell. The admin area (TipTap
@@ -44,6 +45,7 @@ function PageLoader() {
 export default function App() {
   return (
     <Suspense fallback={<PageLoader />}>
+      <GlobalProgressBar />
       <Routes>
         <Route element={<PublicLayout />}>
           <Route index element={<HomePage />} />
