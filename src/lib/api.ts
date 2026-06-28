@@ -35,6 +35,17 @@ api.interceptors.request.use((config) => {
 
 let refreshing: Promise<string | null> | null = null
 
+// Coalesce concurrent 401s onto a single in-flight refresh, and clear the slot
+// exactly when the refresh settles (not before the retried request resolves).
+function refreshOnce(): Promise<string | null> {
+  if (!refreshing) {
+    refreshing = refreshAccessToken().finally(() => {
+      refreshing = null
+    })
+  }
+  return refreshing
+}
+
 async function refreshAccessToken(): Promise<string | null> {
   const { accessToken, refreshToken } = useAuth.getState()
   if (!refreshToken) return null
@@ -63,9 +74,7 @@ api.interceptors.response.use(
     const original = error.config as InternalAxiosRequestConfig & { _retry?: boolean }
     if (error.response?.status === 401 && original && !original._retry) {
       original._retry = true
-      refreshing = refreshing ?? refreshAccessToken()
-      const newToken = await refreshing
-      refreshing = null
+      const newToken = await refreshOnce()
       if (newToken) {
         original.headers.Authorization = `Bearer ${newToken}`
         return api(original)

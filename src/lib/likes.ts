@@ -4,7 +4,8 @@ const KEY = "sport-insight-likes"
 
 export function getLikedIds(): Set<string> {
   try {
-    return new Set(JSON.parse(localStorage.getItem(KEY) || "[]") as string[])
+    const raw: unknown = JSON.parse(localStorage.getItem(KEY) || "[]")
+    return new Set(Array.isArray(raw) ? raw.filter((x): x is string => typeof x === "string") : [])
   } catch {
     return new Set()
   }
