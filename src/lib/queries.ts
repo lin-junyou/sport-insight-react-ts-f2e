@@ -36,6 +36,7 @@ export interface ArticleInput {
   tags: string[]
   status: ArticleStatus
   language: string
+  translationOfArticleId?: string | null
 }
 
 // ---------- Site settings ----------

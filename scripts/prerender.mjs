@@ -54,6 +54,7 @@ function buildPage(template, page) {
     bodyHtml = "",
     publishedTime,
     modifiedTime,
+    alternates = [],
   } = page
 
   const fullTitle = title === BRAND ? title : `${title} | ${BRAND}`
@@ -80,6 +81,9 @@ function buildPage(template, page) {
           .replace(/>/g, "\\u003e")
           .replace(/&/g, "\\u0026")}</script>`
       : "",
+    ...alternates.map(
+      (a) => `<link rel="alternate" hreflang="${esc(a.hreflang)}" href="${esc(a.href)}" />`
+    ),
   ]
     .filter(Boolean)
     .join("\n    ")
@@ -139,6 +143,20 @@ async function run() {
 
   for (const a of articles) {
     const canonical = `${SITE_URL}/articles/${a.slug}`
+    // hreflang: link this article to its other-language versions (translation group).
+    const trans = a.translations || []
+    let alternates = []
+    if (trans.length) {
+      const all = [{ language: a.language, slug: a.slug }, ...trans]
+      const enVersion = all.find((u) => u.language === "en")
+      alternates = [
+        ...all.map((u) => ({ hreflang: u.language, href: `${SITE_URL}/articles/${u.slug}` })),
+        {
+          hreflang: "x-default",
+          href: enVersion ? `${SITE_URL}/articles/${enVersion.slug}` : canonical,
+        },
+      ]
+    }
     const image = absUrl(a.coverImageUrl) || undefined
     const contentHtml = renderContent(a.contentMarkdown)
     const bodyHtml = `<article><h1>${esc(a.title)}</h1><p>${esc(a.summary)}</p>${contentHtml}</article>`
@@ -168,6 +186,7 @@ async function run() {
       bodyHtml,
       publishedTime: a.publishedAt || a.createdAt,
       modifiedTime: a.updatedAt,
+      alternates,
     }))
   }
 

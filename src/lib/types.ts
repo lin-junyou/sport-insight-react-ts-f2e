@@ -57,6 +57,12 @@ export interface ArticleListItem {
   updatedAt: string
 }
 
+export interface ArticleTranslation {
+  language: string
+  slug: string
+  title: string
+}
+
 export interface ArticleDetail {
   id: string
   title: string
@@ -77,6 +83,8 @@ export interface ArticleDetail {
   commentCount: number
   likedByCurrentUser: boolean
   tags: Tag[]
+  translationGroupId?: string | null
+  translations: ArticleTranslation[]
   publishedAt?: string | null
   createdAt: string
   updatedAt: string

@@ -20,6 +20,7 @@ import { supportedLanguages } from "@/i18n"
 import { apiErrorMessage } from "@/lib/api"
 import {
   useAdminArticle,
+  useAdminArticles,
   useCategories,
   useCreateArticle,
   useUpdateArticle,
@@ -50,6 +51,12 @@ export function ArticleEditorPage() {
   const [statusValue, setStatusValue] = useState<ArticleStatus>("Draft")
   const [content, setContent] = useState("")
   const [ready, setReady] = useState(!isEdit)
+  // hreflang: link this article as a translation of another (other-language) article.
+  const [translationOf, setTranslationOf] = useState("")
+  const { data: adminArticles } = useAdminArticles({ pageSize: 100 })
+  const translationOptions = (adminArticles?.items ?? []).filter(
+    (a) => a.language !== language && a.id !== id
+  )
 
   useEffect(() => {
     if (isEdit && article && !ready) {
@@ -70,6 +77,15 @@ export function ArticleEditorPage() {
       setCategoryId(categories[0].id)
     }
   }, [categories, categoryId])
+
+  // Pre-select the translation link from the loaded article's sibling translations.
+  useEffect(() => {
+    if (isEdit && article?.translations?.length && adminArticles && !translationOf) {
+      const slugs = new Set(article.translations.map((tr) => tr.slug))
+      const match = adminArticles.items.find((a) => slugs.has(a.slug))
+      if (match) setTranslationOf(match.id)
+    }
+  }, [isEdit, article, adminArticles, translationOf])
 
   const onUploadCover = async (file: File) => {
     try {
@@ -98,6 +114,7 @@ export function ArticleEditorPage() {
         .filter(Boolean),
       status: (publish ? "Published" : statusValue) as ArticleStatus,
       language,
+      translationOfArticleId: translationOf || null,
     }
 
     try {
@@ -177,6 +194,27 @@ export function ArticleEditorPage() {
                 ))}
               </SelectContent>
             </Select>
+          </div>
+
+          <div className="space-y-2">
+            <Label>{t("admin.editor.translationOf")}</Label>
+            <Select
+              value={translationOf || "none"}
+              onValueChange={(v) => setTranslationOf(v === "none" ? "" : v)}
+            >
+              <SelectTrigger className="sm:max-w-md">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="none">{t("admin.editor.translationNone")}</SelectItem>
+                {translationOptions.map((a) => (
+                  <SelectItem key={a.id} value={a.id}>
+                    [{a.language}] {a.title}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <p className="text-xs text-muted-foreground">{t("admin.editor.translationHint")}</p>
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2">
