@@ -214,7 +214,9 @@
       "coverUploaded": "封面已上傳",
       "updated": "文章已更新",
       "created": "文章已建立",
-      "saveFailed": "無法儲存文章"
+      "saveFailed": "無法儲存文章",
+      "featured": "設為精選",
+      "featuredHint": "讓這篇文章出現在首頁的精選輪播。"
     },
     "categories": {
       "title": "分類",

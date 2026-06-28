@@ -17,6 +17,7 @@ import {
 import { Card, CardContent } from "@/components/ui/card"
 import { MarkdownEditor } from "@/components/admin/MarkdownEditor"
 import { supportedLanguages } from "@/i18n"
+import { cn } from "@/lib/utils"
 import { apiErrorMessage } from "@/lib/api"
 import {
   useAdminArticle,
@@ -53,6 +54,7 @@ export function ArticleEditorPage() {
   const [ready, setReady] = useState(!isEdit)
   // hreflang: link this article as a translation of another (other-language) article.
   const [translationOf, setTranslationOf] = useState("")
+  const [isFeatured, setIsFeatured] = useState(false)
   const { data: adminArticles } = useAdminArticles({ pageSize: 100 })
   const translationOptions = (adminArticles?.items ?? []).filter(
     (a) => a.language !== language && a.id !== id
@@ -68,6 +70,7 @@ export function ArticleEditorPage() {
       setTagsInput(article.tags.map((tag) => tag.name).join(", "))
       setStatusValue(article.status)
       setContent(article.contentMarkdown)
+      setIsFeatured(article.isFeatured)
       setReady(true)
     }
   }, [isEdit, article, ready])
@@ -115,7 +118,7 @@ export function ArticleEditorPage() {
       status: (publish ? "Published" : statusValue) as ArticleStatus,
       language,
       translationOfArticleId: translationOf || null,
-      isFeatured: false,
+      isFeatured,
     }
 
     try {
@@ -216,6 +219,31 @@ export function ArticleEditorPage() {
               </SelectContent>
             </Select>
             <p className="text-xs text-muted-foreground">{t("admin.editor.translationHint")}</p>
+          </div>
+
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <Label>{t("admin.editor.featured")}</Label>
+              <p className="text-xs text-muted-foreground">{t("admin.editor.featuredHint")}</p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={isFeatured}
+              aria-label={t("admin.editor.featured")}
+              onClick={() => setIsFeatured((v) => !v)}
+              className={cn(
+                "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors",
+                isFeatured ? "bg-primary" : "bg-input"
+              )}
+            >
+              <span
+                className={cn(
+                  "inline-block size-5 transform rounded-full bg-white transition-transform",
+                  isFeatured ? "translate-x-5" : "translate-x-0.5"
+                )}
+              />
+            </button>
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2">

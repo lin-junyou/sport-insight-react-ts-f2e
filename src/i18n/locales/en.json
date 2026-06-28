@@ -214,7 +214,9 @@
       "coverUploaded": "Cover uploaded",
       "updated": "Article updated",
       "created": "Article created",
-      "saveFailed": "Could not save article"
+      "saveFailed": "Could not save article",
+      "featured": "Feature on home",
+      "featuredHint": "Show this article in the home page featured carousel."
     },
     "categories": {
       "title": "Categories",
