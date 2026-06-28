@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom"
-import { Calendar, Eye, Hash } from "lucide-react"
+import { Calendar, Clock, Eye, Hash } from "lucide-react"
 import { format } from "date-fns"
 import { useTranslation } from "react-i18next"
 import { Badge } from "@/components/ui/badge"
@@ -8,8 +8,28 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { Markdown } from "@/components/Markdown"
 import { CommentSection } from "@/components/CommentSection"
 import { LikeButton } from "@/components/LikeButton"
+import { ShareButtons } from "@/components/ShareButtons"
+import { ArticleCard } from "@/components/ArticleCard"
 import { useSeo } from "@/lib/seo"
-import { useArticle } from "@/lib/queries"
+import { readingMinutes } from "@/lib/article"
+import { useArticle, useArticles } from "@/lib/queries"
+
+function RelatedArticles({ categorySlug, currentId }: { categorySlug: string; currentId: string }) {
+  const { t } = useTranslation()
+  const { data } = useArticles({ categorySlug, pageSize: 4 })
+  const related = (data?.items ?? []).filter((a) => a.id !== currentId).slice(0, 3)
+  if (related.length === 0) return null
+  return (
+    <section className="mt-12">
+      <h2 className="mb-4 text-xl font-semibold">{t("article.related")}</h2>
+      <div className="grid gap-6 sm:grid-cols-3">
+        {related.map((a) => (
+          <ArticleCard key={a.id} article={a} />
+        ))}
+      </div>
+    </section>
+  )
+}
 
 export function ArticleDetailPage() {
   const { slug = "" } = useParams()
@@ -58,6 +78,10 @@ export function ArticleDetailPage() {
         <span className="flex items-center gap-1">
           <Eye className="size-4" /> {t("article.views", { count: article.viewCount })}
         </span>
+        <span className="flex items-center gap-1">
+          <Clock className="size-4" />{" "}
+          {t("article.readingTime", { count: readingMinutes(article.contentMarkdown) })}
+        </span>
       </div>
 
       {article.coverImageUrl && (
@@ -85,9 +109,12 @@ export function ArticleDetailPage() {
         </div>
       )}
 
-      <div className="mt-8 flex items-center gap-4 border-y py-4">
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-y py-4">
         <LikeButton articleId={article.id} initialCount={article.likeCount} />
+        <ShareButtons title={article.title} />
       </div>
+
+      <RelatedArticles categorySlug={article.categorySlug} currentId={article.id} />
 
       <CommentSection articleId={article.id} />
     </article>

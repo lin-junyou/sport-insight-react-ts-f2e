@@ -75,7 +75,12 @@
     "views": "{{count}} 次瀏覽",
     "likes_one": "{{count}} 個讚",
     "likes_other": "{{count}} 個讚",
-    "likeError": "無法更新按讚狀態"
+    "likeError": "無法更新按讚狀態",
+    "readingTime": "閱讀約 {{count}} 分鐘",
+    "share": "分享:",
+    "copyLink": "複製連結",
+    "linkCopied": "連結已複製",
+    "related": "相關文章"
   },
   "search": {
     "title": "搜尋結果",

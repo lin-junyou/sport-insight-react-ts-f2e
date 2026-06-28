@@ -75,7 +75,12 @@
     "views": "{{count}} views",
     "likes_one": "{{count}} Like",
     "likes_other": "{{count}} Likes",
-    "likeError": "Could not update like"
+    "likeError": "Could not update like",
+    "readingTime": "{{count}} min read",
+    "share": "Share:",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "related": "Related articles"
   },
   "search": {
     "title": "Search results",
