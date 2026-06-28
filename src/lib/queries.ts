@@ -85,13 +85,16 @@ export function useArticle(slug: string) {
 }
 
 // Featured articles for the home carousel — scoped to the current UI language.
-export function useFeaturedArticles(take = 5) {
+// `enabled` lets the caller skip the request when the carousel won't render
+// (e.g. on a category-filtered home view).
+export function useFeaturedArticles(take = 5, enabled = true) {
   const { i18n } = useTranslation()
   const lang = i18n.language
   return useQuery({
     queryKey: ["articles", "featured", take, lang],
     queryFn: async () =>
       (await api.get<ArticleListItem[]>("/articles/featured", { params: { lang, take } })).data,
+    enabled,
   })
 }
 

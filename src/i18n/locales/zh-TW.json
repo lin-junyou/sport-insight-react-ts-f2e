@@ -1,5 +1,5 @@
 {
-  "brand": "Sport Insight｜運動科技觀點",
+  "brand": "運動科技觀點",
   "nav": {
     "home": "首頁",
     "articles": "文章",
@@ -24,7 +24,7 @@
     "subscribe": "訂閱",
     "register": "註冊",
     "rss": "RSS",
-    "builtWith": "© {{year}} Sport Insight. 由 LJY 建置。"
+    "builtWith": "© {{year}} Sport Insight 運動科技觀點. 由 LJY 建置。"
   },
   "language": {
     "label": "語言"

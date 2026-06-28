@@ -31,7 +31,7 @@ export function HomePage() {
     { value: "MostViewed", label: t("home.sort.mostViewed") },
   ]
 
-  const { data: featured } = useFeaturedArticles(5)
+  const { data: featured } = useFeaturedArticles(5, !category)
 
   const { data, isLoading } = useArticles({
     page,
