@@ -31,5 +31,6 @@ describe("AdminLayout", () => {
     expect(within(dialog).getByRole("link", { name: /dashboard/i })).toBeInTheDocument()
     expect(within(dialog).getByRole("link", { name: /articles/i })).toBeInTheDocument()
     expect(within(dialog).getByRole("link", { name: /media/i })).toBeInTheDocument()
+    expect(within(dialog).getByRole("button", { name: /sign out/i })).toBeInTheDocument()
   })
 })

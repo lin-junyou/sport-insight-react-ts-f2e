@@ -122,6 +122,7 @@
     "nav": {
       "cms": "Sport Insight CMS",
       "backToSite": "返回網站",
+      "account": "帳號",
       "welcome": "歡迎，{{name}}",
       "categories": "分類",
       "tags": "標籤",

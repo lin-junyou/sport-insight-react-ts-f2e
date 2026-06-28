@@ -9,6 +9,7 @@ import {
   MessageSquare,
   Tags,
   ArrowLeft,
+  LogOut,
 } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { cn } from "@/lib/utils"
@@ -21,8 +22,18 @@ import {
   SheetClose,
   SheetTrigger,
 } from "@/components/ui/sheet"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { ThemeToggle } from "@/components/ThemeToggle"
 import { useAuth } from "@/store/auth"
+import type { UserDto } from "@/lib/types"
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
@@ -32,11 +43,21 @@ const navLinkClass = ({ isActive }: { isActive: boolean }) =>
       : "text-muted-foreground hover:bg-accent hover:text-foreground"
   )
 
+function initials(user: UserDto | null) {
+  return (user?.displayName || user?.email || "?").charAt(0).toUpperCase()
+}
+
 export function AdminLayout() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const user = useAuth((s) => s.user)
+  const clear = useAuth((s) => s.clear)
   const [mobileOpen, setMobileOpen] = useState(false)
+
+  const logout = () => {
+    clear()
+    navigate("/")
+  }
 
   const navItems = [
     { to: "/admin", label: t("nav.dashboard"), icon: LayoutDashboard, end: true },
@@ -69,8 +90,8 @@ export function AdminLayout() {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-16 items-center justify-between border-b bg-background px-4 md:px-6">
-          <div className="flex items-center gap-2">
+        <header className="flex h-16 items-center justify-between gap-2 border-b bg-background px-4 md:px-6">
+          <div className="flex min-w-0 items-center gap-2">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
                 <Button
@@ -82,21 +103,35 @@ export function AdminLayout() {
                   <Menu className="size-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="flex flex-col">
-                <SheetHeader>
+              <SheetContent side="left" className="flex w-72 flex-col p-0">
+                <SheetHeader className="border-b">
                   <SheetTitle>{t("admin.nav.cms")}</SheetTitle>
                 </SheetHeader>
-                <nav className="flex-1 space-y-1 p-3">
+                <nav className="flex-1 space-y-1 overflow-y-auto p-3">
                   {navItems.map((item) => (
-                    <SheetClose asChild key={item.to}>
-                      <NavLink to={item.to} end={item.end} className={navLinkClass}>
-                        <item.icon className="size-4" />
-                        {item.label}
-                      </NavLink>
-                    </SheetClose>
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      end={item.end}
+                      className={navLinkClass}
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      <item.icon className="size-4" />
+                      {item.label}
+                    </NavLink>
                   ))}
                 </nav>
-                <div className="border-t p-3">
+                <div className="space-y-3 border-t p-3">
+                  <div className="flex items-center gap-3 px-1">
+                    <Avatar className="size-9">
+                      {user?.avatarUrl && <AvatarImage src={user.avatarUrl} alt="" />}
+                      <AvatarFallback>{initials(user)}</AvatarFallback>
+                    </Avatar>
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium">{user?.displayName}</p>
+                      <p className="truncate text-xs text-muted-foreground">{user?.email}</p>
+                    </div>
+                  </div>
                   <SheetClose asChild>
                     <Button
                       variant="ghost"
@@ -106,14 +141,52 @@ export function AdminLayout() {
                       <ArrowLeft className="mr-2 size-4" /> {t("admin.nav.backToSite")}
                     </Button>
                   </SheetClose>
+                  <SheetClose asChild>
+                    <Button variant="outline" className="w-full justify-start" onClick={logout}>
+                      <LogOut className="mr-2 size-4" /> {t("nav.signOut")}
+                    </Button>
+                  </SheetClose>
                 </div>
               </SheetContent>
             </Sheet>
-            <span className="text-sm text-muted-foreground">
+            <span className="hidden truncate text-sm text-muted-foreground sm:inline">
               {t("admin.nav.welcome", { name: user?.displayName })}
             </span>
           </div>
-          <ThemeToggle />
+
+          <div className="flex items-center gap-1">
+            <ThemeToggle />
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="rounded-full"
+                  aria-label={t("admin.nav.account")}
+                >
+                  <Avatar className="size-8">
+                    {user?.avatarUrl && <AvatarImage src={user.avatarUrl} alt="" />}
+                    <AvatarFallback>{initials(user)}</AvatarFallback>
+                  </Avatar>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuLabel className="flex flex-col gap-0.5">
+                  <span className="truncate font-medium">{user?.displayName}</span>
+                  <span className="truncate text-xs font-normal text-muted-foreground">
+                    {user?.email}
+                  </span>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onSelect={() => navigate("/")}>
+                  <ArrowLeft className="mr-2 size-4" /> {t("admin.nav.backToSite")}
+                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={logout}>
+                  <LogOut className="mr-2 size-4" /> {t("nav.signOut")}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
         </header>
         <main className="flex-1 p-4 md:p-6">
           <Outlet />

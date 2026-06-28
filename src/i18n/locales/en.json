@@ -122,6 +122,7 @@
     "nav": {
       "cms": "Sport Insight CMS",
       "backToSite": "Back to site",
+      "account": "Account",
       "welcome": "Welcome, {{name}}",
       "categories": "Categories",
       "tags": "Tags",
