@@ -51,6 +51,7 @@ export interface ArticleListItem {
   viewCount: number
   likeCount: number
   commentCount: number
+  isFeatured: boolean
   tags: Tag[]
   publishedAt?: string | null
   createdAt: string
@@ -85,6 +86,7 @@ export interface ArticleDetail {
   tags: Tag[]
   translationGroupId?: string | null
   translations: ArticleTranslation[]
+  isFeatured: boolean
   publishedAt?: string | null
   createdAt: string
   updatedAt: string

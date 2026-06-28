@@ -37,6 +37,7 @@ export interface ArticleInput {
   status: ArticleStatus
   language: string
   translationOfArticleId?: string | null
+  isFeatured: boolean
 }
 
 // ---------- Site settings ----------
@@ -80,6 +81,17 @@ export function useArticle(slug: string) {
       return res.data
     },
     enabled: !!slug,
+  })
+}
+
+// Featured articles for the home carousel — scoped to the current UI language.
+export function useFeaturedArticles(take = 5) {
+  const { i18n } = useTranslation()
+  const lang = i18n.language
+  return useQuery({
+    queryKey: ["articles", "featured", take, lang],
+    queryFn: async () =>
+      (await api.get<ArticleListItem[]>("/articles/featured", { params: { lang, take } })).data,
   })
 }
 
