@@ -32,3 +32,6 @@ docs/
 
 # Playwright MCP 暫存
 .playwright-mcp/
+
+# 測試/除錯截圖(根目錄 PNG;正式圖片放 src/assets 或 public)
+/*.png
