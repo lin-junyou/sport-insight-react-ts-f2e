@@ -3,12 +3,14 @@ import { useTranslation } from "react-i18next"
 import { ArticleGrid } from "@/components/ArticleGrid"
 import { SimplePagination } from "@/components/SimplePagination"
 import { useArticles } from "@/lib/queries"
+import { useSeo } from "@/lib/seo"
 
 export function SearchPage() {
   const [params, setParams] = useSearchParams()
   const { t } = useTranslation()
   const q = params.get("q") ?? ""
   const page = Number(params.get("page") ?? "1")
+  useSeo({ title: t("search.title") })
 
   const { data, isLoading } = useArticles({ search: q, page, pageSize: 8 })
 

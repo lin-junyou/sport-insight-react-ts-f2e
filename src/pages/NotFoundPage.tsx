@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
+import { useSeo } from "@/lib/seo"
 
 export function NotFoundPage() {
   const { t } = useTranslation()
+  useSeo({ title: t("notFound.title") })
 
   return (
     <div className="flex min-h-[70vh] flex-col items-center justify-center gap-4 px-4 text-center">

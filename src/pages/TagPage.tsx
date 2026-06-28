@@ -5,11 +5,13 @@ import { useTranslation } from "react-i18next"
 import { ArticleGrid } from "@/components/ArticleGrid"
 import { SimplePagination } from "@/components/SimplePagination"
 import { useArticles } from "@/lib/queries"
+import { useSeo } from "@/lib/seo"
 
 export function TagPage() {
   const { slug = "" } = useParams()
   const { t } = useTranslation()
   const [page, setPage] = useState(1)
+  useSeo({ title: `#${slug}` })
   const { data, isLoading } = useArticles({ tagSlug: slug, page, pageSize: 8 })
 
   return (

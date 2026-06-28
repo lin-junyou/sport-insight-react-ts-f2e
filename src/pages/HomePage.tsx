@@ -7,6 +7,7 @@ import { SimplePagination } from "@/components/SimplePagination"
 import { useArticles } from "@/lib/queries"
 import { useCategories } from "@/lib/queries"
 import heroSi from "@/assets/hero-si.png"
+import { useSeo } from "@/lib/seo"
 import type { ArticleSort } from "@/lib/types"
 
 export function HomePage() {
@@ -18,6 +19,10 @@ export function HomePage() {
   const { t, i18n } = useTranslation()
   const { data: categories } = useCategories(i18n.language)
   const activeCategory = categories?.find((c) => c.slug === category)
+  useSeo({
+    title: activeCategory?.name,
+    description: activeCategory?.description ?? t("home.heroDescription"),
+  })
 
   const sortOptions: { value: ArticleSort; label: string }[] = [
     { value: "Latest", label: t("home.sort.latest") },
